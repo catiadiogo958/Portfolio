@@ -1,0 +1,67 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 2490 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 50 780 Tm (CATIA DIOGO) Tj
+1 0 0 1 50 762 Tm (Administracao de Sistemas Linux e Infraestruturas) Tj
+1 0 0 1 50 744 Tm (Luanda, Angola | catiadiogo958@gmail.com | github.com/catiadiogo958) Tj
+1 0 0 1 50 726 Tm (LinkedIn: linkedin.com/in/catiadiogo) Tj
+1 0 0 1 50 708 Tm ( ) Tj
+1 0 0 1 50 690 Tm (PERFIL) Tj
+1 0 0 1 50 672 Tm (Estudante de Engenharia Informatica na UCAN e Tecnica Media de Informatica,) Tj
+1 0 0 1 50 654 Tm (com experiencia pratica em suporte tecnico, virtualizacao, configuracao) Tj
+1 0 0 1 50 636 Tm (de servidores Linux e Windows e administracao de redes.) Tj
+1 0 0 1 50 618 Tm ( ) Tj
+1 0 0 1 50 600 Tm (EXPERIENCIA PROFISSIONAL) Tj
+1 0 0 1 50 582 Tm (- Estagio em Sistemas e Infraestrutura | Instituto de Telecomunicacoes \(Jul 2026 - Actual\)) Tj
+1 0 0 1 50 564 Tm (  Instalacao e configuracao de servidores Linux e Windows, VMware ESXi e VirtualBox,) Tj
+1 0 0 1 50 546 Tm (  redes locais, SSH, servicos de sistema, diagnostico e manutencao da infraestrutura.) Tj
+1 0 0 1 50 528 Tm (- Tecnica de Manutencao de Equipamentos Informaticos | Victor Miguel \(Out 2024 - Jan 2025\)) Tj
+1 0 0 1 50 510 Tm (  Manutencao preventiva e correctiva, diagnostico de avarias, reparacao, testes e relatorios.) Tj
+1 0 0 1 50 492 Tm ( ) Tj
+1 0 0 1 50 474 Tm (FORMACAO ACADEMICA) Tj
+1 0 0 1 50 456 Tm (- Licenciatura em Engenharia Informatica | Universidade Catolica de Angola \(Set 2025 - Actual\)) Tj
+1 0 0 1 50 438 Tm (- Tecnica de Informatica | Instituto de Telecomunicacoes \(2021 - 2025\)) Tj
+1 0 0 1 50 420 Tm ( ) Tj
+1 0 0 1 50 402 Tm (COMPETENCIAS TECNICAS) Tj
+1 0 0 1 50 384 Tm (- Sistemas Operativos: Ubuntu Linux \(principal\), Debian, Windows Server \(basico\)) Tj
+1 0 0 1 50 366 Tm (- Virtualizacao: VMware ESXi \(Tipo 1\), VirtualBox) Tj
+1 0 0 1 50 348 Tm (- Servidores e Servicos: Apache, Nginx, SSH, DNS, DHCP, FTP, systemd, cron, journald) Tj
+1 0 0 1 50 330 Tm (- Redes: TCP/IP, DHCP, DNS, VLANs, routers e switches, LAN, Netplan, nmcli) Tj
+1 0 0 1 50 312 Tm (- Seguranca: Firewall \(ufw, nftables\), SSH por chave, fail2ban, permissoes) Tj
+1 0 0 1 50 294 Tm (- Linha de Comando: Bash scripting, pipes, vim, processos, LVM, particionamento, fstab) Tj
+1 0 0 1 50 276 Tm (- Hardware e Ferramentas: Manutencao preventiva/correctiva, Git, GitHub, Docker \(basico\)) Tj
+1 0 0 1 50 258 Tm ( ) Tj
+1 0 0 1 50 240 Tm (CERTIFICACOES EM CURSO) Tj
+1 0 0 1 50 222 Tm (- LPIC-1 | AWS Cloud Practitioner | CompTIA Network+) Tj
+ET
+
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000002783 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2853
+%%EOF

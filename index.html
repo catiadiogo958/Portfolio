@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfólio profissional de Cátia Diogo — Administração de Sistemas Linux, Redes e Infraestruturas em Luanda, Angola.">
+  <title>Cátia Diogo — Administração de Sistemas Linux e Infraestruturas</title>
+
+  <!-- Fontes do Google Fonts (com reserva no CSS caso não haja internet) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Ficheiro principal de estilos -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Link oculto que ajuda quem navega só com o teclado a saltar directo para o conteúdo -->
+  <a href="#inicio" class="salto-conteudo">Saltar para o conteúdo principal</a>
+
+  <!-- =========================================================
+       CABEÇALHO E MENU FIXO NO TOPO
+       ========================================================= -->
+  <header class="cabecalho" id="cabecalho">
+    <nav class="navegacao contentor" aria-label="Navegação principal">
+      <!-- Logótipo com as iniciais CD -->
+      <a href="#inicio" class="logo-cd" aria-label="Cátia Diogo — Ir para o início">CD</a>
+
+      <!-- Botão hambúrguer visível apenas em ecrãs pequenos (telemóvel e tablet) -->
+      <button
+        type="button"
+        class="botao-menu-mobile"
+        id="botao-menu"
+        aria-label="Abrir menu de navegação"
+        aria-expanded="false"
+        aria-controls="menu-principal"
+      >
+        <span class="linha-menu"></span>
+        <span class="linha-menu"></span>
+        <span class="linha-menu"></span>
+      </button>
+
+      <!-- Lista de links do menu -->
+      <div class="menu-envoltorio" id="menu-principal">
+        <ul class="lista-menu">
+          <li><a href="#inicio" class="link-menu activo">Início</a></li>
+          <li><a href="#sobre" class="link-menu">Sobre</a></li>
+          <li><a href="#competencias" class="link-menu">Competências</a></li>
+          <li><a href="#servicos" class="link-menu">Serviços</a></li>
+          <li><a href="#projectos" class="link-menu">Projectos</a></li>
+          <li><a href="#experiencia" class="link-menu">Experiência</a></li>
+          <li><a href="#contacto" class="link-menu">Contacto</a></li>
+        </ul>
+
+        <!-- Botão para descarregar o currículo em PDF -->
+        <a href="assets/cv/CV_Catia_Diogo.pdf" class="botao botao-contorno botao-cv" download>
+          Descarregar CV
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         SECÇÃO 1: INÍCIO (HERO) — FUNDO CREME
+         ========================================================= -->
+    <section id="inicio" class="seccao-clara hero">
+      <!-- Palavra decorativa grande no topo, atrás dos elementos -->
+      <span class="hero-palavra-fundo" aria-hidden="true">PORTFÓLIO</span>
+
+      <div class="contentor hero-grelha">
+        <!-- Coluna da esquerda: texto de apresentação e botões -->
+        <div class="hero-conteudo animar-entrada">
+          <p class="etiqueta-topo">PORTFÓLIO PROFISSIONAL</p>
+          <p class="hero-cargo">ADMINISTRAÇÃO DE SISTEMAS LINUX E INFRAESTRUTURAS</p>
+
+          <blockquote class="hero-frase">
+            "Configuro servidores, redes e ambientes virtualizados com foco em estabilidade, segurança e boas práticas."
+          </blockquote>
+
+          <h1 class="hero-nome">Cátia Diogo</h1>
+          <p class="hero-local">BASEADA EM LUANDA, ANGOLA</p>
+
+          <!-- Botões de acção -->
+          <div class="hero-botoes">
+            <a href="#projectos" class="botao botao-preenchido">Ver projectos</a>
+            <a href="#contacto" class="botao botao-contorno">Falar comigo</a>
+          </div>
+
+          <!-- Ícones de redes sociais em círculos finos -->
+          <div class="redes-sociais" aria-label="Redes sociais">
+            <a
+              href="https://github.com/catiadiogo958"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="circulo-social"
+              aria-label="Visitar perfil do GitHub de Cátia Diogo"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Coluna da direita: moldura em arco para a fotografia -->
+        <div class="hero-imagem animar-entrada atraso-1">
+          <div class="moldura-arco moldura-hero">
+            <!--
+              COMO COLOCAR A TUA FOTOGRAFIA:
+              Guarda a tua foto na pasta "assets/img/" com o nome "foto-catia.jpg".
+              O site vai mostrar a foto automaticamente!
+              Enquanto não colocares o ficheiro, aparece o espaço reservado abaixo.
+            -->
+            <img
+              src="assets/img/foto-catia.jpeg"
+              alt="Fotografia profissional de Cátia Diogo"
+              class="moldura-foto"
+              loading="lazy"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            >
+            <div class="espaco-foto" aria-label="Espaço reservado para fotografia de Cátia Diogo">
+              <div class="espaco-foto-anel">
+                <span class="espaco-foto-iniciais">CD</span>
+              </div>
+              <span class="espaco-foto-legenda">Cátia Diogo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECÇÃO 2: SOBRE MIM — FUNDO ESCURO (BORDÔ)
+         ========================================================= -->
+    <section id="sobre" class="seccao-escura sobre">
+      <div class="contentor">
+        <!-- Título da secção com linhas cor cobre e ornamento central -->
+        <div class="cabecalho-seccao animar-scroll">
+          <div class="titulo-decorado">
+            <span class="linha-titulo" aria-hidden="true"></span>
+            <span class="ornamento" aria-hidden="true">◆</span>
+            <h2>SOBRE MIM</h2>
+            <span class="ornamento" aria-hidden="true">◆</span>
+            <span class="linha-titulo" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="sobre-conteudo animar-scroll">
+          <p class="sobre-texto">
+            Sou estudante de Engenharia Informática na Universidade Católica de Angola e Técnica Média de Informática.
+            Tenho experiência prática em manutenção de equipamentos, instalação e configuração de sistemas operativos
+            Linux e Windows, virtualização, redes e suporte técnico. Estou a construir uma carreira sólida em
+            administração de sistemas e infraestruturas, com certificações em curso.
+          </p>
+
+          <!-- Cartões pequenos com factos rápidos -->
+          <div class="grelha-factos">
+            <article class="cartao-facto">
+              <span class="facto-etiqueta">Localização</span>
+              <p class="facto-valor">Luanda, Angola</p>
+            </article>
+            <article class="cartao-facto">
+              <span class="facto-etiqueta">Foco</span>
+              <p class="facto-valor">Linux e Infraestruturas</p>
+            </article>
+          </div>
+
+          <!-- Estatísticas com contagem animada em JavaScript -->
+          <div class="grelha-estatisticas">
+            <div class="estatistica-item">
+              <span class="estatistica-numero" data-alvo="3">3</span>
+              <span class="estatistica-texto">Certificações em curso</span>
+            </div>
+            <div class="estatistica-item">
+              <span class="estatistica-numero" data-alvo="3">3</span>
+              <span class="estatistica-texto">Sistemas operativos</span>
+            </div>
+            <div class="estatistica-item">
+              <span class="estatistica-numero" data-alvo="2">2</span>
+              <span class="estatistica-texto">Projectos práticos</span>
+            </div>
+          </div>
+
+          <div class="sobre-accao">
+            <a href="assets/cv/CV_Catia_Diogo.pdf" class="botao botao-preenchido" download>
+              Descarregar CV
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECÇÃO 3: COMPETÊNCIAS — FUNDO CREME
+         ========================================================= -->
+    <section id="competencias" class="seccao-clara competencias">
+      <div class="contentor">
+        <div class="cabecalho-seccao animar-scroll">
+          <div class="titulo-decorado">
+            <span class="linha-titulo" aria-hidden="true"></span>
+            <span class="ornamento" aria-hidden="true">◆</span>
+            <h2>COMPETÊNCIAS</h2>
+            <span class="ornamento" aria-hidden="true">◆</span>
+            <span class="linha-titulo" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <!-- Cartões organizados por área (sem barras de percentagem) -->
+        <div class="grelha-competencias">
+          <!-- Área 1: Sistemas operativos -->
+          <article class="cartao cartao-claro animar-scroll">
+            <div class="cartao-topo">
+              <span class="icone-cobre" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2"/>
+                  <path d="M8 21h8M12 17v4"/>
+                </svg>
+              </span>
+              <h3>Sistemas operativos</h3>
+            </div>
+            <ul class="lista-chips">
+              <li class="chip">Ubuntu Linux (principal)</li>
+              <li class="chip">Debian</li>
+              <li class="chip">Windows Server (básico)</li>
+              <li class="chip">Instalação e manutenção de Windows e Linux</li>
+              <li class="chip">Formatação e preparação de computadores</li>
+            </ul>
+          </article>
+
+          <!-- Área 2: Virtualização -->
+          <article class="cartao cartao-claro animar-scroll">
+            <div class="cartao-topo">
+              <span class="icone-cobre" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                  <path d="M2 12l10 5 10-5"/>
+                  <path d="M2 17l10 5 10-5"/>
+                </svg>
+              </span>
+              <h3>Virtualização</h3>
+            </div>
+            <ul class="lista-chips">
+              <li class="chip">VMware ESXi (Tipo 1)</li>
+              <li class="chip">VirtualBox</li>
+              <li class="chip">Criação e configuração de máquinas virtuais</li>
+            </ul>
+          </article>
+
+          <!-- Área 3: Servidores e serviços -->
+          <article class="cartao cartao-claro animar-scroll">
+            <div class="cartao-topo">
+              <span class="icone-cobre" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="7" rx="2"/>
+                  <rect x="3" y="14" width="18" height="7" rx="2"/>
+                  <circle cx="7" cy="6.5" r="0.8" fill="currentColor"/>
+                  <circle cx="7" cy="17.5" r="0.8" fill="currentColor"/>
+                </svg>
+              </span>
+              <h3>Servidores e serviços</h3>
+            </div>
+            <ul class="lista-chips">
+              <li class="chip">Apache</li>
+              <li class="chip">Nginx</li>
+              <li class="chip">SSH</li>
+              <li class="chip">DNS</li>
+              <li class="chip">DHCP</li>
+              <li class="chip">FTP</li>
+              <li class="chip">systemd</li>
+              <li class="chip">cron</li>
+              <li class="chip">journald</li>
+            </ul>
+          </article>
+
+          <!-- Área 4: Redes -->
+          <article class="cartao cartao-claro animar-scroll">
+            <div class="cartao-topo">
+              <span class="icone-cobre" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="5" r="2.5"/>
+                  <circle cx="5" cy="19" r="2.5"/>
+                  <circle cx="19" cy="19" r="2.5"/>
+                  <path d="M12 7.5v4.5m0 0l-5.5 4.5M12 12l5.5 4.5"/>
+                </svg>
+              </span>
+              <h3>Redes</h3>
+            </div>
+            <ul class="lista-chips">
+              <li class="chip">TCP/IP</li>
+              <li class="chip">DHCP</li>
+              <li class="chip">DNS</li>
+              <li class="chip">VLANs</li>
+              <li class="chip">Routers e switches</li>
+              <li class="chip">Redes LAN</li>
+              <li class="chip">Endereçamento IP</li>
+              <li class="chip">Cablagem</li>
+              <li class="chip">Netplan</li>
+              <li class="chip">nmcli</li>
+              <li class="chip">Diagnóstico de conectividade</li>
+            </ul>
+          </article>
+
+          <!-- Área 5: Segurança -->
+          <article class="cartao cartao-claro animar-scroll">
+            <div class="cartao-topo">
+              <span class="icone-cobre" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="M9 12l2 2 4-4"/>
+                </svg>
+              </span>
+              <h3>Segurança</h3>
+            </div>
+            <ul class="lista-chips">
+              <li class="chip">Firewall (ufw e nftables)</li>
+              <li class="chip">SSH por chave</li>
+              <li class="chip">fail2ban</li>
+              <li class="chip">Gestão de permissões</li>
+            </ul>
+          </article>
+
+          <!-- Área 6: Linha de comando e scripting -->
+          <article class="cartao cartao-claro animar-scroll">
+            <div class="cartao-topo">
+              <span class="icone-cobre" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="4 17 10 11 4 5"/>
+                  <line x1="12" y1="19" x2="20" y2="19"/>
+                </svg>
+              </span>
+              <h3>Linha de comando e scripting</h3>
+            </div>
+            <ul class="lista-chips">
+              <li class="chip">Bash scripting</li>
+              <li class="chip">Pipes e redirecionamentos</li>
+              <li class="chip">vim</li>
+              <li class="chip">Gestão de processos</li>
+              <li class="chip">LVM</li>
+              <li class="chip">Particionamento</li>
+              <li class="chip">fstab</li>
+            </ul>
+          </article>
+
+          <!-- Área 7: Hardware e suporte -->
+          <article class="cartao cartao-claro animar-scroll">
+            <div class="cartao-topo">
+              <span class="icone-cobre" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                </svg>
+              </span>
+              <h3>Hardware e suporte</h3>
+            </div>
+            <ul class="lista-chips">
+              <li class="chip">Montagem e desmontagem</li>
+              <li class="chip">Diagnóstico e reparação</li>
+              <li class="chip">Manutenção preventiva e correctiva</li>
+              <li class="chip">Suporte aos utilizadores</li>
+              <li class="chip">Relatórios de manutenção</li>
+            </ul>
+          </article>
+
+          <!-- Área 8: Ferramentas -->
+          <article class="cartao cartao-claro animar-scroll">
+            <div class="cartao-topo">
+              <span class="icone-cobre" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"/>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+              </span>
+              <h3>Ferramentas</h3>
+            </div>
+            <ul class="lista-chips">
+              <li class="chip">Git</li>
+              <li class="chip">GitHub</li>
+              <li class="chip">Docker (básico)</li>
+              <li class="chip">Software de produtividade</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Faixa de Certificações em curso com 3 selos -->
+        <div class="faixa-certificacoes animar-scroll">
+          <div class="separador-ornamento" aria-hidden="true">
+            <span class="linha-fina"></span>
+            <span class="ornamento">✦</span>
+            <span class="linha-fina"></span>
+          </div>
+
+          <h3 class="subtitulo-centrado">CERTIFICAÇÕES EM CURSO</h3>
+
+          <div class="grelha-selos">
+            <div class="selo-certificacao">
+              <div class="selo-circulo">
+                <svg viewBox="0 0 64 64" width="54" height="54" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+                  <circle cx="32" cy="32" r="28"/>
+                  <circle cx="32" cy="32" r="23" stroke-dasharray="3 3"/>
+                  <path d="M23 32l6 6 12-12" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <p class="selo-nome">LPIC-1</p>
+              <span class="selo-estado">Em curso</span>
+            </div>
+
+            <div class="selo-certificacao">
+              <div class="selo-circulo">
+                <svg viewBox="0 0 64 64" width="54" height="54" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+                  <circle cx="32" cy="32" r="28"/>
+                  <circle cx="32" cy="32" r="23" stroke-dasharray="3 3"/>
+                  <path d="M23 32l6 6 12-12" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <p class="selo-nome">AWS Cloud Practitioner</p>
+              <span class="selo-estado">Em curso</span>
+            </div>
+
+            <div class="selo-certificacao">
+              <div class="selo-circulo">
+                <svg viewBox="0 0 64 64" width="54" height="54" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+                  <circle cx="32" cy="32" r="28"/>
+                  <circle cx="32" cy="32" r="23" stroke-dasharray="3 3"/>
+                  <path d="M23 32l6 6 12-12" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <p class="selo-nome">CompTIA Network+</p>
+              <span class="selo-estado">Em curso</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECÇÃO 4: SERVIÇOS — FUNDO ESCURO (BORDÔ)
+         ========================================================= -->
+    <section id="servicos" class="seccao-escura servicos">
+      <div class="contentor">
+        <div class="cabecalho-seccao animar-scroll">
+          <div class="titulo-decorado">
+            <span class="linha-titulo" aria-hidden="true"></span>
+            <span class="ornamento" aria-hidden="true">◆</span>
+            <h2>O QUE EU FAÇO</h2>
+            <span class="ornamento" aria-hidden="true">◆</span>
+            <span class="linha-titulo" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="grelha-servicos">
+          <article class="cartao cartao-escuro animar-scroll">
+            <span class="icone-cobre icone-servico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="12" rx="2"/>
+                <path d="M7 20h10M12 16v4"/>
+                <path d="M7 9l2 2-2 2M11 13h4"/>
+              </svg>
+            </span>
+            <h3>Administração de servidores Linux</h3>
+            <p>Instalação, configuração e manutenção de servidores Ubuntu e Debian.</p>
+          </article>
+
+          <article class="cartao cartao-escuro animar-scroll">
+            <span class="icone-cobre icone-servico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M3.6 9h16.8M3.6 15h16.8"/>
+                <path d="M12 3a14 14 0 0 0 0 18M12 3a14 14 0 0 1 0 18"/>
+              </svg>
+            </span>
+            <h3>Redes e infraestruturas</h3>
+            <p>Configuração de redes LAN, endereçamento IP, DHCP, DNS e equipamentos de rede.</p>
+          </article>
+
+          <article class="cartao cartao-escuro animar-scroll">
+            <span class="icone-cobre icone-servico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 22 7 12 12 2 7 12 2"/>
+                <polyline points="2 12 12 17 22 12"/>
+                <polyline points="2 17 12 22 22 17"/>
+              </svg>
+            </span>
+            <h3>Virtualização</h3>
+            <p>Criação e gestão de ambientes virtualizados com VMware ESXi e VirtualBox.</p>
+          </article>
+
+          <article class="cartao cartao-escuro animar-scroll">
+            <span class="icone-cobre icone-servico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+              </svg>
+            </span>
+            <h3>Suporte técnico e hardware</h3>
+            <p>Diagnóstico, manutenção preventiva e correctiva, e apoio aos utilizadores.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECÇÃO 5: PROJECTOS EM DESTAQUE — FUNDO CREME
+         ========================================================= -->
+    <section id="projectos" class="seccao-clara projectos">
+      <div class="contentor">
+        <div class="cabecalho-seccao animar-scroll">
+          <div class="titulo-decorado">
+            <span class="linha-titulo" aria-hidden="true"></span>
+            <span class="ornamento" aria-hidden="true">◆</span>
+            <h2>PROJECTOS EM DESTAQUE</h2>
+            <span class="ornamento" aria-hidden="true">◆</span>
+            <span class="linha-titulo" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <!-- Botões de filtro controlados por JavaScript -->
+        <div class="filtros-projectos animar-scroll" role="group" aria-label="Filtrar projectos por categoria">
+          <button type="button" class="botao-filtro activo" data-categoria="todos">Todos</button>
+          <button type="button" class="botao-filtro" data-categoria="linux">Linux</button>
+          <button type="button" class="botao-filtro" data-categoria="redes">Redes</button>
+          <button type="button" class="botao-filtro" data-categoria="scripting">Scripting</button>
+        </div>
+
+        <!-- Os cartões são criados automaticamente pelo ficheiro js/main.js -->
+        <div class="grelha-projectos" id="lista-projectos" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECÇÃO 6: EXPERIÊNCIA E FORMAÇÃO — FUNDO ESCURO (BORDÔ)
+         ========================================================= -->
+    <section id="experiencia" class="seccao-escura experiencia">
+      <div class="contentor">
+        <div class="cabecalho-seccao animar-scroll">
+          <div class="titulo-decorado">
+            <span class="linha-titulo" aria-hidden="true"></span>
+            <span class="ornamento" aria-hidden="true">◆</span>
+            <h2>EXPERIÊNCIA E FORMAÇÃO</h2>
+            <span class="ornamento" aria-hidden="true">◆</span>
+            <span class="linha-titulo" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="grelha-linha-tempo">
+          <!-- Coluna 1: Experiência -->
+          <div class="coluna-tempo animar-scroll">
+            <h3 class="titulo-coluna-tempo">Experiência</h3>
+            <div class="linha-temporal">
+              <article class="item-tempo">
+                <span class="ponto-tempo" aria-hidden="true"></span>
+                <div class="cartao-tempo">
+                  <span class="data-tempo">Julho 2026 – Actual · Luanda</span>
+                  <h4>Estágio em Sistemas e Infraestrutura</h4>
+                  <p class="instituicao-tempo">Instituto de Telecomunicações</p>
+                  <p class="descricao-tempo">
+                    Instalação e configuração de servidores Linux e Windows, gestão de ambientes VMware ESXi e
+                    VirtualBox, configuração de redes locais, SSH e serviços de sistema, diagnóstico e resolução de
+                    problemas de conectividade, monitorização e manutenção da infraestrutura.
+                  </p>
+                </div>
+              </article>
+
+              <article class="item-tempo">
+                <span class="ponto-tempo" aria-hidden="true"></span>
+                <div class="cartao-tempo">
+                  <span class="data-tempo">Out 2024 – Jan 2025 · Luanda</span>
+                  <h4>Técnica de manutenção de equipamentos informáticos</h4>
+                  <p class="instituicao-tempo">Victor Miguel</p>
+                  <p class="descricao-tempo">
+                    Manutenção preventiva e correctiva, diagnóstico de avarias, reparação e substituição de
+                    componentes, instalação e testes, relatórios de manutenção.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Coluna 2: Formação -->
+          <div class="coluna-tempo animar-scroll">
+            <h3 class="titulo-coluna-tempo">Formação</h3>
+            <div class="linha-temporal">
+              <article class="item-tempo">
+                <span class="ponto-tempo" aria-hidden="true"></span>
+                <div class="cartao-tempo">
+                  <span class="data-tempo">Set 2025 – Actual</span>
+                  <h4>Licenciatura em Engenharia Informática</h4>
+                  <p class="instituicao-tempo">Universidade Católica de Angola (UCAN)</p>
+                </div>
+              </article>
+
+              <article class="item-tempo">
+                <span class="ponto-tempo" aria-hidden="true"></span>
+                <div class="cartao-tempo">
+                  <span class="data-tempo">2021 – 2025</span>
+                  <h4>Técnica de Informática</h4>
+                  <p class="instituicao-tempo">Instituto de Telecomunicações</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <p class="nota-recomendacao animar-scroll">
+          Carta de recomendação do estágio disponível mediante solicitação.
+        </p>
+      </div>
+    </section>
+
+    <!-- Separador fino entre Experiência e Contacto (ambos em fundo bordô) -->
+    <div class="divisor-seccoes-escuras" aria-hidden="true">
+      <div class="contentor separador-ornamento">
+        <span class="linha-fina"></span>
+        <span class="ornamento">◆</span>
+        <span class="linha-fina"></span>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         SECÇÃO 7: CONTACTO — FUNDO BORDÔ
+         ========================================================= -->
+    <section id="contacto" class="seccao-escura contacto">
+      <div class="contentor">
+        <div class="cabecalho-seccao animar-scroll">
+          <div class="titulo-decorado">
+            <span class="linha-titulo" aria-hidden="true"></span>
+            <span class="ornamento" aria-hidden="true">◆</span>
+            <h2>VAMOS TRABALHAR JUNTOS</h2>
+            <span class="ornamento" aria-hidden="true">◆</span>
+            <span class="linha-titulo" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <!-- Frase em destaque entre aspas grandes cor cobre -->
+        <blockquote class="frase-destaque animar-scroll">
+          <span class="aspa-grande" aria-hidden="true">“</span>
+          <p>Infraestrutura bem feita é aquela que ninguém nota, porque simplesmente funciona.</p>
+          <span class="aspa-grande" aria-hidden="true">”</span>
+        </blockquote>
+
+        <div class="grelha-contacto">
+          <!-- Coluna da esquerda: contactos directos + segunda moldura em arco -->
+          <div class="contacto-esquerda animar-scroll">
+            <ul class="lista-contactos">
+              <li class="item-contacto">
+                <span class="icone-cobre" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2"/>
+                    <path d="M22 6l-10 7L2 6"/>
+                  </svg>
+                </span>
+                <div>
+                  <span class="contacto-etiqueta">Email</span>
+                  <a href="mailto:catiadiogo958@gmail.com" class="contacto-valor">catiadiogo958@gmail.com</a>
+                </div>
+              </li>
+
+              <li class="item-contacto">
+                <span class="icone-cobre" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                  </svg>
+                </span>
+                <div>
+                  <span class="contacto-etiqueta">GitHub</span>
+                  <a href="https://github.com/catiadiogo958" target="_blank" rel="noopener noreferrer" class="contacto-valor">github.com/catiadiogo958</a>
+                </div>
+              </li>
+
+              <li class="item-contacto">
+                <span class="icone-cobre" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                    <rect x="2" y="9" width="4" height="12"/>
+                    <circle cx="4" cy="4" r="2"/>
+                  </svg>
+                </span>
+                <div>
+                  <span class="contacto-etiqueta">LinkedIn</span>
+                  <a href="https://www.linkedin.com/in/c%C3%A1tiadiogo" target="_blank" rel="noopener noreferrer" class="contacto-valor">linkedin.com/in/cátiadiogo</a>
+                </div>
+              </li>
+
+              <li class="item-contacto">
+                <span class="icone-cobre" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                  </svg>
+                </span>
+                <div>
+                  <span class="contacto-etiqueta">Local</span>
+                  <span class="contacto-valor">Luanda, Angola</span>
+                </div>
+              </li>
+            </ul>
+
+            <!-- Segunda moldura em arco com a frase manuscrita "Vamos conversar" -->
+            <div class="moldura-arco moldura-contacto">
+              <!--
+                COMO COLOCAR UMA SEGUNDA FOTOGRAFIA:
+                Guarda uma foto na pasta "assets/img/" com o nome "foto-catia-contacto.jpg".
+              -->
+              <img
+                src="assets/img/foto-catia-contacto.jpg"
+                alt="Cátia Diogo — Vamos conversar"
+                class="moldura-foto"
+                loading="lazy"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              >
+              <div class="espaco-foto espaco-foto-escuro" aria-hidden="true">
+                <div class="espaco-foto-anel">
+                  <span class="espaco-foto-iniciais">CD</span>
+                </div>
+              </div>
+              <span class="frase-manuscrita-arco">Vamos conversar</span>
+            </div>
+          </div>
+
+          <!-- Coluna da direita: formulário de contacto -->
+          <div class="contacto-direita animar-scroll">
+            <form class="formulario-contacto" id="formulario-contacto" novalidate>
+              <div class="campo-grupo">
+                <label for="nome">Nome</label>
+                <input
+                  type="text"
+                  id="nome"
+                  name="nome"
+                  placeholder="O teu nome completo"
+                  autocomplete="name"
+                  required
+                >
+                <span class="mensagem-erro-campo" id="erro-nome" role="alert"></span>
+              </div>
+
+              <div class="campo-grupo">
+                <label for="email">Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="exemplo@dominio.com"
+                  autocomplete="email"
+                  required
+                >
+                <span class="mensagem-erro-campo" id="erro-email" role="alert"></span>
+              </div>
+
+              <div class="campo-grupo">
+                <label for="mensagem">Mensagem</label>
+                <textarea
+                  id="mensagem"
+                  name="mensagem"
+                  rows="5"
+                  placeholder="Escreve aqui a tua mensagem sobre oportunidades, projectos ou dúvidas..."
+                  required
+                ></textarea>
+                <span class="mensagem-erro-campo" id="erro-mensagem" role="alert"></span>
+              </div>
+
+              <button type="submit" class="botao botao-preenchido botao-enviar">
+                Enviar mensagem
+              </button>
+
+              <!-- Mensagem geral de feedback (sucesso ou erro) -->
+              <p class="estado-formulario" id="estado-formulario" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       RODAPÉ
+       ========================================================= -->
+  <footer class="rodape">
+    <div class="faixa-rodape">
+      <p>LINUX · REDES · INFRAESTRUTURA</p>
+    </div>
+
+    <div class="contentor rodape-conteudo">
+      <p class="rodape-direitos">© 2026 Cátia Diogo. Todos os direitos reservados.</p>
+
+      <nav class="rodape-links" aria-label="Links rápidos do rodapé">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#competencias">Competências</a>
+        <a href="#projectos">Projectos</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="rodape-sociais">
+        <a
+          href="https://github.com/catiadiogo958"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="circulo-social"
+          aria-label="GitHub de Cátia Diogo"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+          </svg>
+        </a>
+
+        <a
+          href="https://www.linkedin.com/in/c%C3%A1tiadiogo"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="circulo-social"
+          aria-label="LinkedIn de Cátia Diogo"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+            <rect x="2" y="9" width="4" height="12"/>
+            <circle cx="4" cy="4" r="2"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante para voltar ao topo da página -->
+  <button
+    type="button"
+    class="botao-topo"
+    id="botao-topo"
+    aria-label="Voltar ao topo da página"
+    title="Voltar ao topo"
+  >
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+
+  <!-- Ficheiro principal de JavaScript -->
+  <script src="js/main.js"></script>
+</body>
+</html>

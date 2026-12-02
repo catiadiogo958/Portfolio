@@ -1,0 +1,1498 @@
+/* ==========================================================================
+   PORTFÓLIO DE CÁTIA DIOGO — FOLHA DE ESTILOS PRINCIPAL
+   Este ficheiro organiza o visual de todo o site por secções.
+   Está feito primeiro para telemóvel (mobile first) e depois adaptado
+   para tablet e computador.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. VARIÁVEIS DE CORES, FONTES E TAMANHOS
+   ========================================================================== */
+:root {
+  /* Paleta oficial do site */
+  --creme: #F7E9E0;
+  --blush: #E6C3B0;
+  --cobre: #C48A6C;
+  --vinho: #5C1A26;
+  --bordo: #3E1119;
+  --texto-escuro: #4A1A22;
+  --texto-claro: #F7E9E0;
+
+  /* Tons de apoio com transparência para bordas e sombras suaves */
+  --cobre-suave: rgba(196, 138, 108, 0.35);
+  --cobre-brilho: rgba(196, 138, 108, 0.65);
+  --creme-translucido: rgba(247, 233, 224, 0.92);
+  --sombra-suave: 0 10px 30px rgba(62, 17, 25, 0.08);
+  --sombra-hover: 0 16px 36px rgba(62, 17, 25, 0.16);
+  --sombra-escura: 0 14px 34px rgba(18, 4, 7, 0.32);
+
+  /* Tipografia com fontes de reserva caso a internet falhe */
+  --fonte-titulo: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --fonte-texto: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  --fonte-manuscrita: 'Great Vibes', Georgia, cursive, serif;
+
+  /* Espaçamentos e largura máxima do conteúdo */
+  --largura-maxima: 1180px;
+  --altura-menu: 76px;
+  --raio-cartao: 12px;
+  --transicao: 0.32s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ==========================================================================
+   2. REGRAS DE BASE E RESET SIMPLES
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Evita qualquer deslocamento lateral indesejado */
+  overflow-x: hidden;
+  /* Garante espaço acima do título ao clicar num link do menu fixo */
+  scroll-padding-top: var(--altura-menu);
+}
+
+body {
+  font-family: var(--fonte-texto);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--texto-escuro);
+  background-color: var(--creme);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Foco bem visível quando alguém navega pelo site usando o teclado (tecla Tab) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--cobre);
+  outline-offset: 3px;
+}
+
+/* Link de acessibilidade para saltar o menu */
+.salto-conteudo {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 2000;
+  padding: 10px 18px;
+  background-color: var(--bordo);
+  color: var(--texto-claro);
+  border: 1px solid var(--cobre);
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.salto-conteudo:focus {
+  top: 14px;
+}
+
+/* Contentor que centra o conteúdo e dá margem nos lados */
+.contentor {
+  width: 100%;
+  max-width: var(--largura-maxima);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+/* ==========================================================================
+   3. SECÇÕES ALTERNADAS, TÍTULOS E ORNAMENTOS
+   ========================================================================== */
+.seccao-clara {
+  background-color: var(--creme);
+  color: var(--texto-escuro);
+  padding: 76px 0;
+  position: relative;
+}
+
+.seccao-escura {
+  background-color: var(--bordo);
+  color: var(--texto-claro);
+  padding: 76px 0;
+  position: relative;
+}
+
+/* Cabeçalho padrão centrado das secções */
+.cabecalho-seccao {
+  margin-bottom: 44px;
+  text-align: center;
+}
+
+.titulo-decorado {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.titulo-decorado h2 {
+  font-family: var(--fonte-titulo);
+  font-weight: 400;
+  font-size: clamp(1.7rem, 4vw, 2.65rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  padding: 0 4px;
+}
+
+.linha-titulo {
+  flex: 1;
+  max-width: 180px;
+  height: 1px;
+  background-color: var(--cobre);
+  opacity: 0.7;
+}
+
+.ornamento {
+  color: var(--cobre);
+  font-size: 0.72rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* Separador horizontal reutilizável com ornamento no meio */
+.separador-ornamento {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.linha-fina {
+  flex: 1;
+  height: 1px;
+  background-color: var(--cobre);
+  opacity: 0.45;
+}
+
+.divisor-seccoes-escuras {
+  background-color: var(--bordo);
+  padding: 4px 0;
+}
+
+/* ==========================================================================
+   4. BOTÕES E ÍCONES SOCIAIS
+   ========================================================================== */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-family: var(--fonte-texto);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid var(--cobre);
+  cursor: pointer;
+  transition: background-color var(--transicao), color var(--transicao),
+    transform var(--transicao), box-shadow var(--transicao), border-color var(--transicao);
+}
+
+/* Botão preenchido (fundo cobre, letra bordô) */
+.botao-preenchido {
+  background-color: var(--cobre);
+  color: var(--bordo);
+}
+
+.botao-preenchido:hover {
+  background-color: var(--blush);
+  border-color: var(--blush);
+  color: var(--bordo);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(196, 138, 108, 0.3);
+}
+
+/* Botão só com contorno cor de cobre */
+.botao-contorno {
+  background-color: transparent;
+  color: var(--cobre);
+}
+
+.seccao-clara .botao-contorno,
+.cabecalho .botao-contorno {
+  color: var(--texto-escuro);
+  border-color: var(--cobre);
+}
+
+.botao-contorno:hover {
+  background-color: var(--cobre);
+  color: var(--bordo);
+  transform: translateY(-2px);
+}
+
+/* Círculos finos para os ícones de GitHub e LinkedIn */
+.redes-sociais,
+.rodape-sociais {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.circulo-social {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--cobre);
+  color: var(--cobre);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transicao), color var(--transicao), transform var(--transicao);
+}
+
+.circulo-social:hover {
+  background-color: var(--cobre);
+  color: var(--bordo);
+  transform: translateY(-2px);
+}
+
+/* Ícones finos cor de cobre */
+.icone-cobre {
+  color: var(--cobre);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   5. CABEÇALHO E MENU DE NAVEGAÇÃO (FIXO NO TOPO)
+   ========================================================================== */
+.cabecalho {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--altura-menu);
+  z-index: 1000;
+  background-color: rgba(247, 233, 224, 0.72);
+  border-bottom: 1px solid rgba(196, 138, 108, 0.25);
+  transition: background-color var(--transicao), box-shadow var(--transicao),
+    backdrop-filter var(--transicao);
+}
+
+/* Classe adicionada por JavaScript quando a pessoa faz scroll */
+.cabecalho.com-scroll {
+  background-color: var(--creme-translucido);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 6px 24px rgba(62, 17, 25, 0.09);
+}
+
+.navegacao {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Logótipo elegante com as iniciais CD */
+.logo-cd {
+  font-family: var(--fonte-titulo);
+  font-size: 2rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--cobre);
+  line-height: 1;
+  padding: 4px 0;
+  position: relative;
+  z-index: 1002;
+}
+
+/* Botão hambúrguer no telemóvel */
+.botao-menu-mobile {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--cobre-suave);
+  border-radius: 8px;
+  background-color: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  position: relative;
+  z-index: 1002;
+}
+
+.linha-menu {
+  width: 20px;
+  height: 1.5px;
+  background-color: var(--texto-escuro);
+  transition: transform var(--transicao), opacity var(--transicao);
+}
+
+/* Transforma as três linhas num X quando o menu está aberto */
+.botao-menu-mobile.aberto .linha-menu:nth-child(1) {
+  transform: translateY(6.5px) rotate(45deg);
+}
+
+.botao-menu-mobile.aberto .linha-menu:nth-child(2) {
+  opacity: 0;
+}
+
+.botao-menu-mobile.aberto .linha-menu:nth-child(3) {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
+
+/* Painel do menu no telemóvel (abre em ecrã inteiro) */
+.menu-envoltorio {
+  position: fixed;
+  inset: 0;
+  background-color: var(--creme);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 96px 24px 32px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity var(--transicao), visibility var(--transicao), transform var(--transicao);
+  z-index: 1001;
+}
+
+.menu-envoltorio.aberto {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.lista-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.link-menu {
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--texto-escuro);
+  padding: 6px 4px;
+  position: relative;
+  transition: color var(--transicao);
+}
+
+.link-menu::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background-color: var(--cobre);
+  transition: width var(--transicao);
+}
+
+.link-menu:hover,
+.link-menu.activo {
+  color: var(--vinho);
+}
+
+.link-menu:hover::after,
+.link-menu.activo::after {
+  width: 100%;
+}
+
+.botao-cv {
+  padding: 10px 20px;
+  font-size: 0.78rem;
+}
+
+/* ==========================================================================
+   6. SECÇÃO INÍCIO (HERO)
+   ========================================================================== */
+.hero {
+  padding-top: calc(var(--altura-menu) + 46px);
+  padding-bottom: 84px;
+  overflow: hidden;
+}
+
+/* Palavra decorativa enorme PORTFÓLIO no topo */
+.hero-palavra-fundo {
+  position: absolute;
+  top: calc(var(--altura-menu) + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--fonte-titulo);
+  font-weight: 300;
+  font-size: clamp(3.4rem, 15vw, 10.5rem);
+  letter-spacing: 0.18em;
+  color: rgba(196, 138, 108, 0.14);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.hero-grelha {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.etiqueta-topo {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--cobre);
+  margin-bottom: 10px;
+}
+
+.hero-cargo {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.25rem, 2.8vw, 1.7rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--texto-escuro);
+  line-height: 1.35;
+  margin-bottom: 22px;
+}
+
+/* Frase de apresentação com linha vertical cor de cobre à esquerda */
+.hero-frase {
+  border-left: 2px solid var(--cobre);
+  padding-left: 18px;
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--texto-escuro);
+  max-width: 540px;
+  margin-bottom: 24px;
+}
+
+/* Nome em estilo manuscrito */
+.hero-nome {
+  font-family: var(--fonte-manuscrita);
+  font-weight: 400;
+  font-size: clamp(2.8rem, 7vw, 4.4rem);
+  color: var(--cobre);
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.hero-local {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--vinho);
+  margin-bottom: 28px;
+}
+
+.hero-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+/* Moldura em arco para a foto */
+.hero-imagem {
+  display: flex;
+  justify-content: center;
+}
+
+.moldura-arco {
+  position: relative;
+  width: min(100%, 340px);
+  aspect-ratio: 3 / 4;
+  border-radius: 999px 999px 14px 14px;
+  border: 1.5px solid var(--cobre);
+  background-color: var(--bordo);
+  padding: 12px;
+  box-shadow: var(--sombra-hover);
+  overflow: hidden;
+}
+
+.moldura-foto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 999px 999px 8px 8px;
+}
+
+/* Espaço reservado elegante quando a foto real ainda não foi adicionada */
+.espaco-foto {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px 999px 8px 8px;
+  border: 1px dashed var(--cobre-suave);
+  background: radial-gradient(circle at 50% 35%, rgba(196, 138, 108, 0.16), transparent 70%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+  color: var(--texto-claro);
+}
+
+.espaco-foto-anel {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 1px solid var(--cobre);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.espaco-foto-iniciais {
+  font-family: var(--fonte-titulo);
+  font-size: 2.2rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: var(--cobre);
+}
+
+.espaco-foto-legenda {
+  font-family: var(--fonte-manuscrita);
+  font-size: 2rem;
+  color: var(--blush);
+  line-height: 1.1;
+}
+
+.espaco-foto-dica {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: rgba(247, 233, 224, 0.68);
+}
+
+/* ==========================================================================
+   7. SECÇÃO SOBRE MIM
+   ========================================================================== */
+.sobre-conteudo {
+  max-width: 920px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.sobre-texto {
+  font-size: 1.04rem;
+  line-height: 1.85;
+  color: var(--texto-claro);
+  margin-bottom: 36px;
+}
+
+.grelha-factos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-bottom: 38px;
+  text-align: left;
+}
+
+.cartao-facto {
+  background-color: var(--vinho);
+  border: 1px solid var(--cobre-suave);
+  border-radius: var(--raio-cartao);
+  padding: 18px 20px;
+  box-shadow: var(--sombra-escura);
+  transition: transform var(--transicao), border-color var(--transicao);
+}
+
+.cartao-facto:hover {
+  transform: translateY(-4px);
+  border-color: var(--cobre);
+}
+
+.facto-etiqueta {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cobre);
+  margin-bottom: 4px;
+}
+
+.facto-valor {
+  font-family: var(--fonte-titulo);
+  font-size: 1.2rem;
+  color: var(--texto-claro);
+}
+
+/* Estatísticas com números animados */
+.grelha-estatisticas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  padding: 26px 20px;
+  border-top: 1px solid var(--cobre-suave);
+  border-bottom: 1px solid var(--cobre-suave);
+  margin-bottom: 34px;
+}
+
+.estatistica-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.estatistica-numero {
+  font-family: var(--fonte-titulo);
+  font-size: 2.7rem;
+  font-weight: 400;
+  color: var(--cobre);
+  line-height: 1;
+}
+
+.estatistica-texto {
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blush);
+}
+
+.sobre-accao {
+  display: flex;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   8. ESTILO GERAL DOS CARTÕES E SECÇÃO COMPETÊNCIAS
+   ========================================================================== */
+.cartao {
+  border-radius: var(--raio-cartao);
+  border: 1px solid var(--cobre-suave);
+  padding: 24px;
+  transition: transform var(--transicao), border-color var(--transicao), box-shadow var(--transicao);
+}
+
+.cartao-claro {
+  background-color: #fbf2ec;
+  color: var(--texto-escuro);
+  box-shadow: var(--sombra-suave);
+}
+
+.cartao-escuro {
+  background-color: var(--vinho);
+  color: var(--texto-claro);
+  box-shadow: var(--sombra-escura);
+}
+
+.cartao:hover {
+  transform: translateY(-5px);
+  border-color: var(--cobre);
+  box-shadow: 0 12px 30px rgba(196, 138, 108, 0.22);
+}
+
+.grelha-competencias {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.cartao-topo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--cobre-suave);
+}
+
+.cartao-topo h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.38rem;
+  font-weight: 600;
+  color: var(--texto-escuro);
+}
+
+/* Etiquetas (chips) cor de cobre para as competências */
+.lista-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  font-size: 0.82rem;
+  line-height: 1.35;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--cobre);
+  background-color: rgba(196, 138, 108, 0.12);
+  color: var(--texto-escuro);
+}
+
+/* Faixa de certificações em curso */
+.faixa-certificacoes {
+  margin-top: 56px;
+}
+
+.subtitulo-centrado {
+  text-align: center;
+  font-family: var(--fonte-titulo);
+  font-size: 1.55rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--texto-escuro);
+  margin: 28px 0 30px;
+}
+
+.grelha-selos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.selo-certificacao {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px 18px;
+  border: 1px solid var(--cobre-suave);
+  border-radius: var(--raio-cartao);
+  background-color: #fbf2ec;
+  transition: transform var(--transicao), border-color var(--transicao);
+}
+
+.selo-certificacao:hover {
+  transform: translateY(-4px);
+  border-color: var(--cobre);
+}
+
+.selo-circulo {
+  color: var(--cobre);
+  margin-bottom: 12px;
+}
+
+.selo-nome {
+  font-family: var(--fonte-titulo);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--texto-escuro);
+  margin-bottom: 4px;
+}
+
+.selo-estado {
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cobre);
+}
+
+/* ==========================================================================
+   9. SECÇÃO SERVIÇOS (O QUE EU FAÇO)
+   ========================================================================== */
+.grelha-servicos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+}
+
+.icone-servico {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 1px solid var(--cobre-suave);
+  margin-bottom: 18px;
+}
+
+.grelha-servicos h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: var(--texto-claro);
+  margin-bottom: 10px;
+}
+
+.grelha-servicos p {
+  font-size: 0.94rem;
+  color: var(--blush);
+}
+
+/* ==========================================================================
+   10. SECÇÃO PROJECTOS EM DESTAQUE
+   ========================================================================== */
+.filtros-projectos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 36px;
+}
+
+.botao-filtro {
+  padding: 9px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--cobre);
+  background-color: transparent;
+  color: var(--texto-escuro);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--transicao), color var(--transicao), transform var(--transicao);
+}
+
+.botao-filtro:hover,
+.botao-filtro.activo {
+  background-color: var(--cobre);
+  color: var(--bordo);
+}
+
+.grelha-projectos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.cartao-projecto {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.cartao-projecto.em-construcao {
+  border-style: dashed;
+}
+
+.projecto-imagem-caixa {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background-color: var(--bordo);
+  overflow: hidden;
+  border-bottom: 1px solid var(--cobre-suave);
+}
+
+.projecto-imagem {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.cartao-projecto:hover .projecto-imagem {
+  transform: scale(1.03);
+}
+
+.projecto-corpo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 22px 24px 24px;
+}
+
+.projecto-meta {
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cobre);
+  margin-bottom: 8px;
+}
+
+.projecto-titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--texto-escuro);
+  margin-bottom: 10px;
+  line-height: 1.25;
+}
+
+.projecto-descricao {
+  font-size: 0.93rem;
+  color: var(--texto-escuro);
+  margin-bottom: 18px;
+  flex: 1;
+}
+
+.projecto-etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 20px;
+}
+
+.projecto-etiquetas .chip {
+  font-size: 0.76rem;
+  padding: 4px 10px;
+}
+
+.projecto-rodape {
+  margin-top: auto;
+}
+
+/* ==========================================================================
+   11. SECÇÃO EXPERIÊNCIA E FORMAÇÃO (LINHA DO TEMPO)
+   ========================================================================== */
+.grelha-linha-tempo {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+}
+
+.titulo-coluna-tempo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.65rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cobre);
+  margin-bottom: 24px;
+}
+
+.linha-temporal {
+  position: relative;
+  padding-left: 26px;
+  border-left: 1px solid var(--cobre);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.item-tempo {
+  position: relative;
+}
+
+.ponto-tempo {
+  position: absolute;
+  left: -32px;
+  top: 22px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background-color: var(--cobre);
+  border: 2px solid var(--bordo);
+  box-shadow: 0 0 0 2px var(--cobre);
+}
+
+.cartao-tempo {
+  background-color: var(--vinho);
+  border: 1px solid var(--cobre-suave);
+  border-radius: var(--raio-cartao);
+  padding: 22px;
+  transition: transform var(--transicao), border-color var(--transicao);
+}
+
+.cartao-tempo:hover {
+  transform: translateY(-3px);
+  border-color: var(--cobre);
+}
+
+.data-tempo {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cobre);
+  margin-bottom: 6px;
+}
+
+.cartao-tempo h4 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.38rem;
+  font-weight: 500;
+  color: var(--texto-claro);
+  margin-bottom: 4px;
+}
+
+.instituicao-tempo {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--blush);
+  margin-bottom: 10px;
+}
+
+.descricao-tempo {
+  font-size: 0.92rem;
+  color: var(--texto-claro);
+  opacity: 0.92;
+}
+
+.nota-recomendacao {
+  margin-top: 40px;
+  text-align: center;
+  font-style: italic;
+  color: var(--blush);
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   12. SECÇÃO CONTACTO
+   ========================================================================== */
+.frase-destaque {
+  max-width: 780px;
+  margin: 0 auto 48px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.frase-destaque p {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.35rem, 3vw, 1.95rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--texto-claro);
+}
+
+.aspa-grande {
+  font-family: var(--fonte-titulo);
+  font-size: 3.4rem;
+  line-height: 0.6;
+  color: var(--cobre);
+  flex-shrink: 0;
+}
+
+.grelha-contacto {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 38px;
+  align-items: start;
+}
+
+.contacto-esquerda {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.lista-contactos {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.item-contacto {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: var(--raio-cartao);
+  background-color: var(--vinho);
+  border: 1px solid var(--cobre-suave);
+  transition: border-color var(--transicao), transform var(--transicao);
+}
+
+.item-contacto:hover {
+  border-color: var(--cobre);
+  transform: translateX(4px);
+}
+
+.contacto-etiqueta {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cobre);
+  margin-bottom: 2px;
+}
+
+.contacto-valor {
+  font-size: 0.95rem;
+  color: var(--texto-claro);
+  word-break: break-word;
+}
+
+a.contacto-valor:hover {
+  color: var(--blush);
+  text-decoration: underline;
+}
+
+/* Segunda moldura em arco na secção de contacto */
+.moldura-contacto {
+  width: min(100%, 270px);
+  margin: 0 auto;
+  background-color: var(--vinho);
+}
+
+.espaco-foto-escuro {
+  background: radial-gradient(circle at 50% 40%, rgba(196, 138, 108, 0.2), transparent 72%);
+}
+
+.frase-manuscrita-arco {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  width: 90%;
+  text-align: center;
+  font-family: var(--fonte-manuscrita);
+  font-size: 2.15rem;
+  color: var(--creme);
+  text-shadow: 0 2px 12px rgba(18, 4, 7, 0.8);
+  pointer-events: none;
+}
+
+/* Formulário de contacto */
+.formulario-contacto {
+  background-color: var(--vinho);
+  border: 1px solid var(--cobre-suave);
+  border-radius: var(--raio-cartao);
+  padding: 28px 24px;
+  box-shadow: var(--sombra-escura);
+}
+
+.campo-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.campo-grupo label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blush);
+}
+
+.campo-grupo input,
+.campo-grupo textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--cobre-suave);
+  background-color: rgba(62, 17, 25, 0.72);
+  color: var(--texto-claro);
+  transition: border-color var(--transicao), background-color var(--transicao);
+}
+
+.campo-grupo input::placeholder,
+.campo-grupo textarea::placeholder {
+  color: rgba(247, 233, 224, 0.48);
+}
+
+.campo-grupo input:focus,
+.campo-grupo textarea:focus {
+  border-color: var(--cobre);
+  background-color: var(--bordo);
+}
+
+.campo-grupo input.campo-invalido,
+.campo-grupo textarea.campo-invalido {
+  border-color: #f3a69b;
+}
+
+.mensagem-erro-campo {
+  font-size: 0.82rem;
+  color: #f9c6bf;
+  min-height: 1.1em;
+}
+
+.botao-enviar {
+  width: 100%;
+}
+
+.estado-formulario {
+  margin-top: 14px;
+  font-size: 0.9rem;
+  min-height: 1.3em;
+  text-align: center;
+}
+
+.estado-formulario.sucesso {
+  color: var(--blush);
+}
+
+.estado-formulario.erro {
+  color: #f9c6bf;
+}
+
+/* ==========================================================================
+   13. RODAPÉ E BOTÃO FLUTUANTE VOLTAR AO TOPO
+   ========================================================================== */
+.rodape {
+  background-color: #2f0b11;
+  color: var(--texto-claro);
+  border-top: 1px solid var(--cobre-suave);
+}
+
+.faixa-rodape {
+  border-bottom: 1px solid rgba(196, 138, 108, 0.22);
+  padding: 16px 20px;
+  text-align: center;
+}
+
+.faixa-rodape p {
+  font-family: var(--fonte-titulo);
+  font-size: 0.95rem;
+  letter-spacing: 0.28em;
+  color: var(--cobre);
+}
+
+.rodape-conteudo {
+  padding-top: 28px;
+  padding-bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+}
+
+.rodape-direitos {
+  font-size: 0.85rem;
+  color: var(--blush);
+}
+
+.rodape-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+}
+
+.rodape-links a {
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--texto-claro);
+  transition: color var(--transicao);
+}
+
+.rodape-links a:hover {
+  color: var(--cobre);
+}
+
+/* Botão flutuante para voltar ao topo */
+.botao-topo {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--cobre);
+  background-color: var(--bordo);
+  color: var(--cobre);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 900;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  transition: opacity var(--transicao), visibility var(--transicao),
+    transform var(--transicao), background-color var(--transicao), color var(--transicao);
+}
+
+.botao-topo.visivel {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.botao-topo:hover {
+  background-color: var(--cobre);
+  color: var(--bordo);
+}
+
+/* ==========================================================================
+   14. ANIMAÇÕES SUAVES DE ENTRADA
+   ========================================================================== */
+.animar-entrada {
+  animation: subirSuave 0.8s ease forwards;
+}
+
+.atraso-1 {
+  animation-delay: 0.18s;
+}
+
+.animar-scroll {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.animar-scroll.visivel {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes subirSuave {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respeita quem desactivou animações nas definições do dispositivo */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animar-entrada,
+  .animar-scroll,
+  .cartao,
+  .botao,
+  .circulo-social,
+  .botao-topo {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   15. ADAPTAÇÃO PARA TABLET (A PARTIR DE 768px)
+   ========================================================================== */
+@media (min-width: 768px) {
+  .seccao-clara,
+  .seccao-escura {
+    padding: 92px 0;
+  }
+
+  .grelha-factos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grelha-estatisticas {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .grelha-competencias {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grelha-selos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .grelha-servicos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grelha-projectos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grelha-contacto {
+    grid-template-columns: 1fr 1.15fr;
+  }
+
+  .moldura-contacto {
+    margin: 0;
+  }
+}
+
+/* ==========================================================================
+   16. ADAPTAÇÃO PARA COMPUTADOR (A PARTIR DE 1024px)
+   ========================================================================== */
+@media (min-width: 1024px) {
+  .botao-menu-mobile {
+    display: none;
+  }
+
+  .menu-envoltorio {
+    position: static;
+    inset: auto;
+    background-color: transparent;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 26px;
+    padding: 0;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .lista-menu {
+    flex-direction: row;
+    gap: 22px;
+  }
+
+  .link-menu {
+    font-size: 0.78rem;
+  }
+
+  .hero {
+    padding-top: calc(var(--altura-menu) + 64px);
+    padding-bottom: 96px;
+  }
+
+  .hero-grelha {
+    grid-template-columns: 1.2fr 0.85fr;
+    gap: 54px;
+  }
+
+  .grelha-factos {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .grelha-projectos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .grelha-linha-tempo {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 48px;
+  }
+
+  .rodape-conteudo {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}

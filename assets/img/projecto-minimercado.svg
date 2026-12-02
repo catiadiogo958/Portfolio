@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" fill="none">
+  <rect width="600" height="360" fill="#3E1119"/>
+  <rect x="16" y="16" width="568" height="328" rx="8" stroke="#C48A6C" stroke-opacity="0.35" stroke-width="1"/>
+  <!-- Janela de terminal minimalista para Bash Script -->
+  <rect x="70" y="54" width="460" height="252" rx="10" fill="#2B0B11" stroke="#C48A6C" stroke-width="1.5"/>
+  <line x1="70" y1="92" x2="530" y2="92" stroke="#C48A6C" stroke-opacity="0.4" stroke-width="1"/>
+  <circle cx="96" cy="73" r="5" fill="#C48A6C"/>
+  <circle cx="116" cy="73" r="5" fill="#E6C3B0" fill-opacity="0.6"/>
+  <circle cx="136" cy="73" r="5" fill="#E6C3B0" fill-opacity="0.3"/>
+  <text x="300" y="77" fill="#E6C3B0" font-family="monospace" font-size="12" text-anchor="middle">bash — mini_mercado.sh</text>
+
+  <text x="98" y="130" fill="#C48A6C" font-family="monospace" font-size="13">$ ./mini_mercado.sh</text>
+  <text x="98" y="160" fill="#F7E9E0" font-family="monospace" font-size="13">[1] Iniciar sessao (Admin / Operador)</text>
+  <text x="98" y="188" fill="#E6C3B0" font-family="monospace" font-size="13">[2] Gerir produtos e stock</text>
+  <text x="98" y="216" fill="#E6C3B0" font-family="monospace" font-size="13">[3] Registar venda</text>
+  <text x="98" y="244" fill="#E6C3B0" font-family="monospace" font-size="13">[4] Controlo de perfis</text>
+  <line x1="98" y1="266" x2="230" y2="266" stroke="#C48A6C" stroke-opacity="0.5" stroke-width="1"/>
+  <text x="98" y="286" fill="#C48A6C" font-family="monospace" font-size="12">Perfil validado · Shell Script puro</text>
+</svg>

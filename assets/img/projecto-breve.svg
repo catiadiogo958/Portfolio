@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" fill="none">
+  <rect width="600" height="360" fill="#3E1119"/>
+  <rect x="16" y="16" width="568" height="328" rx="8" stroke="#C48A6C" stroke-opacity="0.35" stroke-dasharray="6 6" stroke-width="1.2"/>
+  <!-- Ornamento minimalista de laboratorio em construcao -->
+  <circle cx="300" cy="155" r="56" stroke="#C48A6C" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <path d="M276 155 L292 140 L300 148 L308 140 L324 155" stroke="#C48A6C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M284 166 H316" stroke="#E6C3B0" stroke-width="1.5" stroke-linecap="round"/>
+  <polygon points="300,114 305,122 300,130 295,122" fill="#C48A6C"/>
+  <text x="300" y="246" fill="#F7E9E0" font-family="serif" font-size="18" text-anchor="middle" letter-spacing="4">NOVOS PROJECTOS</text>
+  <text x="300" y="274" fill="#E6C3B0" font-family="sans-serif" font-size="12" text-anchor="middle" letter-spacing="2">EM DESENVOLVIMENTO NO GITHUB</text>
+</svg>
