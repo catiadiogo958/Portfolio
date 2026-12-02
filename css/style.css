@@ -223,20 +223,6 @@ textarea:focus-visible {
     transform var(--transicao), box-shadow var(--transicao), border-color var(--transicao);
 }
 
-/* Botão preenchido (fundo cobre, letra bordô) */
-.botao-preenchido {
-  background-color: var(--cobre);
-  color: var(--bordo);
-}
-
-.botao-preenchido:hover {
-  background-color: var(--blush);
-  border-color: var(--blush);
-  color: var(--bordo);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(196, 138, 108, 0.3);
-}
-
 /* Botão só com contorno cor de cobre */
 .botao-contorno {
   background-color: transparent;
