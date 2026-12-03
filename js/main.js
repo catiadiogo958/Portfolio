@@ -1,13 +1,3 @@
-/* ==========================================================================
-   PORTFÓLIO DE CÁTIA DIOGO — COMPORTAMENTO EM JAVASCRIPT
-
-   COMO ADICIONAR UM NOVO PROJECTO:
-   Logo abaixo encontras uma lista chamada "projectos".
-   Cada bloco entre chavetas { ... } representa um cartão de projecto no site.
-   Para adicionar um projecto novo, basta copiar um dos blocos, colar dentro da
-   lista (separado por vírgula) e alterar o título, ano, descrição, etiquetas,
-   imagem, categorias e link do GitHub. O site cria o cartão sozinho!
-   ========================================================================== */
 
 const projectos = [
   {
@@ -37,20 +27,6 @@ const projectos = [
     link: 'https://github.com/catiadiogo958',
     textoBotao: 'Ver projecto',
     emConstrucao: false
-  },
-  {
-    titulo: 'Mais projectos em breve',
-    tipo: 'Em construção',
-    ano: '2026',
-    descricao:
-      'Novos laboratórios práticos de servidores Linux, redes locais e scripts de automação estão a ser preparados e publicados no meu GitHub.',
-    etiquetas: ['Linux', 'Redes', 'Scripting'],
-    categorias: [],
-    imagem: 'assets/img/projecto-breve.svg',
-    alt: 'Ilustração de novos projectos de infraestrutura em desenvolvimento',
-    link: 'https://github.com/catiadiogo958',
-    textoBotao: 'Ver perfil no GitHub',
-    emConstrucao: true
   }
 ];
 
@@ -68,9 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
   configurarFormularioContacto();
 });
 
-/* ==========================================================================
-   1. MENU HAMBÚRGUER NO TELEMÓVEL
-   ========================================================================== */
+/* 1. MENU HAMBÚRGUER NO TELEMÓVEL */
 function configurarMenuMobile() {
   const botaoMenu = document.getElementById('botao-menu');
   const menuPrincipal = document.getElementById('menu-principal');
@@ -108,9 +82,7 @@ function configurarMenuMobile() {
   });
 }
 
-/* ==========================================================================
-   2. MENU COM FUNDO AO ROLAR E BOTÃO "VOLTAR AO TOPO"
-   ========================================================================== */
+/* 2. MENU COM FUNDO AO ROLAR E BOTÃO "VOLTAR AO TOPO" */
 function configurarCabecalhoEBotaoTopo() {
   const cabecalho = document.getElementById('cabecalho');
   const botaoTopo = document.getElementById('botao-topo');
@@ -137,9 +109,7 @@ function configurarCabecalhoEBotaoTopo() {
   }
 }
 
-/* ==========================================================================
-   3. DESTACAR NO MENU A SECÇÃO QUE ESTÁ VISÍVEL NO ECRÃ
-   ========================================================================== */
+/* 3. DESTACAR NO MENU A SECÇÃO QUE ESTÁ VISÍVEL NO ECRÃ */
 function configurarDestaqueMenuPorSecao() {
   const seccoes = document.querySelectorAll('main section[id]');
   const linksMenu = document.querySelectorAll('.link-menu');
@@ -167,9 +137,7 @@ function configurarDestaqueMenuPorSecao() {
   seccoes.forEach((seccao) => observador.observe(seccao));
 }
 
-/* ==========================================================================
-   4. ANIMAÇÃO SUAVE QUANDO OS ELEMENTOS ENTRAM NO ECRÃ
-   ========================================================================== */
+/* 4. ANIMAÇÃO SUAVE QUANDO OS ELEMENTOS ENTRAM NO ECRÃ */
 function configurarAnimacoesDeEntrada(semAnimacao) {
   const elementos = document.querySelectorAll('.animar-scroll');
   if (!elementos.length) return;
@@ -197,9 +165,7 @@ function configurarAnimacoesDeEntrada(semAnimacao) {
   elementos.forEach((el) => observador.observe(el));
 }
 
-/* ==========================================================================
-   5. CONTADORES ANIMADOS NA SECÇÃO SOBRE MIM
-   ========================================================================== */
+/*  5. CONTADORES ANIMADOS NA SECÇÃO SOBRE MIM */
 function configurarContadores(semAnimacao) {
   const numeros = document.querySelectorAll('.estatistica-numero');
   const seccaoSobre = document.getElementById('sobre');
@@ -258,14 +224,33 @@ function configurarContadores(semAnimacao) {
   observador.observe(seccaoSobre);
 }
 
-/* ==========================================================================
-   6. GERAR PROJECTOS A PARTIR DO ARRAY E FILTRAR POR CATEGORIA
-   ========================================================================== */
+/* 6. GERAR PROJECTOS A PARTIR DO ARRAY E FILTRAR POR CATEGORIA */
 function configurarProjectosEFiltros() {
   const contentor = document.getElementById('lista-projectos');
   const botoesFiltro = document.querySelectorAll('.botao-filtro');
+  const botaoMenuFiltros = document.getElementById('botao-menu-filtros');
+  const opcoesFiltro = document.getElementById('opcoes-filtro');
+  const controlosFiltro = document.querySelector('.filtros-projectos');
 
   if (!contentor) return;
+
+  if (botaoMenuFiltros && opcoesFiltro && controlosFiltro) {
+    botaoMenuFiltros.addEventListener('click', () => {
+      const deveAbrir = botaoMenuFiltros.getAttribute('aria-expanded') !== 'true';
+      botaoMenuFiltros.setAttribute('aria-expanded', String(deveAbrir));
+      opcoesFiltro.setAttribute('aria-hidden', String(!deveAbrir));
+      controlosFiltro.classList.toggle('aberto', deveAbrir);
+    });
+
+    document.addEventListener('keydown', (evento) => {
+      if (evento.key === 'Escape' && botaoMenuFiltros.getAttribute('aria-expanded') === 'true') {
+        botaoMenuFiltros.setAttribute('aria-expanded', 'false');
+        opcoesFiltro.setAttribute('aria-hidden', 'true');
+        controlosFiltro.classList.remove('aberto');
+        botaoMenuFiltros.focus();
+      }
+    });
+  }
 
   function desenharProjectos(categoriaSelecionada) {
     contentor.innerHTML = '';
@@ -356,9 +341,7 @@ function configurarProjectosEFiltros() {
   });
 }
 
-/* ==========================================================================
-   7. VALIDAÇÃO DO FORMULÁRIO DE CONTACTO E ABERTURA DO EMAIL (MAILTO)
-   ========================================================================== */
+/*  7. VALIDAÇÃO DO FORMULÁRIO DE CONTACTO E ABERTURA DO EMAIL (MAILTO) */
 function configurarFormularioContacto() {
   const formulario = document.getElementById('formulario-contacto');
   if (!formulario) return;

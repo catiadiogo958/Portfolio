@@ -483,12 +483,22 @@
           </div>
         </div>
 
-        <!-- Botões de filtro controlados por JavaScript -->
+        <!-- O menu revela os filtros de categoria controlados por JavaScript -->
         <div class="filtros-projectos animar-scroll" role="group" aria-label="Filtrar projectos por categoria">
-          <button type="button" class="botao-filtro activo" data-categoria="todos">Todos</button>
-          <button type="button" class="botao-filtro" data-categoria="linux">Linux</button>
-          <button type="button" class="botao-filtro" data-categoria="redes">Redes</button>
-          <button type="button" class="botao-filtro" data-categoria="scripting">Scripting</button>
+          <div class="filtros-menu">
+            <button
+              type="button"
+              class="botao-menu-filtros"
+              id="botao-menu-filtros"
+              aria-expanded="false"
+              aria-controls="opcoes-filtro"
+            >Menu</button>
+            <div class="opcoes-filtro" id="opcoes-filtro" role="group" aria-label="Categorias" aria-hidden="true">
+              <button type="button" class="botao-filtro" data-categoria="linux">Linux</button>
+              <button type="button" class="botao-filtro" data-categoria="redes">Redes</button>
+              <button type="button" class="botao-filtro" data-categoria="scripting">Scripting</button>
+            </div>
+          </div>
         </div>
 
         <!-- Os cartões são criados automaticamente pelo ficheiro js/main.js -->
@@ -624,19 +634,7 @@
                 </div>
               </li>
 
-              <li class="item-contacto">
-                <span class="icone-cobre" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-                  </svg>
-                </span>
-                <div>
-                  <span class="contacto-etiqueta">GitHub</span>
-                  <a href="https://github.com/catiadiogo958" target="_blank" rel="noopener noreferrer" class="contacto-valor">github.com/catiadiogo958</a>
-                </div>
-              </li>
-
-              <li class="item-contacto">
+               <li class="item-contacto">
                 <span class="icone-cobre" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
@@ -750,14 +748,6 @@
 
     <div class="contentor rodape-conteudo">
       <p class="rodape-direitos">© 2026 Cátia Diogo. Todos os direitos reservados.</p>
-
-      <nav class="rodape-links" aria-label="Links rápidos do rodapé">
-        <a href="#inicio">Início</a>
-        <a href="#sobre">Sobre</a>
-        <a href="#competencias">Competências</a>
-        <a href="#projectos">Projectos</a>
-        <a href="#contacto">Contacto</a>
-      </nav>
      </div>
   </footer>
 

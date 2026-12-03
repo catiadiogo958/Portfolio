@@ -849,10 +849,69 @@ textarea:focus-visible {
    ========================================================================== */
 .filtros-projectos {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
+  align-items: center;
+  justify-content: flex-start;
   margin-bottom: 36px;
+}
+
+.filtros-menu {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.botao-menu-filtros {
+  padding: 9px 24px;
+  border: 1px solid var(--cobre);
+  border-radius: 999px;
+  background-color: var(--cobre);
+  color: var(--bordo);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--transicao), color var(--transicao), transform var(--transicao);
+}
+
+.botao-menu-filtros:hover {
+  background-color: transparent;
+  color: var(--texto-escuro);
+}
+
+.opcoes-filtro {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 10px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: max-content;
+  max-width: 600px;
+  clip-path: inset(0 100% 0 0);
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-8px, -50%);
+  transition:
+    clip-path 0.35s ease,
+    opacity var(--transicao),
+    transform var(--transicao),
+    visibility 0s linear 0.35s;
+}
+
+.filtros-projectos.aberto .opcoes-filtro {
+  clip-path: inset(0);
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, -50%);
+  transition-delay: 0s;
+}
+
+@media (max-width: 600px) {
+  .opcoes-filtro {
+    max-width: calc(100vw - 150px);
+  }
 }
 
 .botao-filtro {

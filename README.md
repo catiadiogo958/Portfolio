@@ -1,13 +1,5 @@
 ﻿# Portfólio Pessoal — Cátia Diogo
 
-> Prompt e especificação de referência do projecto.
-
-Cria um portfólio pessoal completo, pronto a usar, usando **apenas HTML, CSS e JavaScript puros** (sem frameworks, sem bibliotecas obrigatórias, sem build). Tem de abrir directamente no navegador ao fazer duplo clique no `index.html`.
-
-Escreve todos os textos do site em **português de Angola**. Escreve os comentários dentro do código em **português simples**, a explicar o que cada parte faz, sem linguagem técnica pesada (como se estivesses a explicar a uma estudante que está a aprender).
-
----
-
 ## 1. Sobre a pessoa e o objectivo do site
 
 - **Nome:** Cátia Diogo
@@ -113,11 +105,10 @@ Página única (one-page) com scroll suave entre secções. A ordem é esta:
 
 ### 3.6 Projectos (fundo creme)
 - Título: **PROJECTOS EM DESTAQUE**.
-- 3 cartões. Cada cartão tem: imagem ou ilustração (espaço reservado elegante), título, ano, descrição curta, etiquetas de tecnologias e um botão "Ver projecto" que liga ao GitHub.
+- 2 cartões. Cada cartão tem: imagem ou ilustração (espaço reservado elegante), título, ano, descrição curta, etiquetas de tecnologias e um botão "Ver projecto" que liga ao GitHub.
   1. **Servidor Web Apache com Dois Sites** (Projecto pessoal, 2025): configuração de um servidor Apache com dois virtual hosts no Ubuntu Server, com gestão de permissões, logs e configuração de rede. Etiquetas: `Ubuntu Server`, `Apache`, `Virtual Hosts`, `Redes`.
   2. **Gestão de Mini Mercado em Shell Script** (Projecto académico, 2026): sistema de gestão com controlo de acesso por perfis, feito em Bash puro. Etiquetas: `Bash`, `Linux`, `Shell Script`.
-  3. **Mais projectos em breve:** cartão com aspecto de "em construção" e um botão que leva ao perfil do GitHub.
-- Botões de filtro acima dos cartões (**Todos, Linux, Redes, Scripting**) que funcionam com JavaScript.
+- Botão **Menu** que revela os filtros de categoria (**Linux, Redes, Scripting**), que funcionam com JavaScript. Os cartões aparecem todos inicialmente.
 - Cada cartão deve estar definido num **array de objectos no `main.js`**, e o HTML dos cartões é gerado a partir dele. Assim, para adicionar um projecto novo, basta acrescentar um item ao array. Explica isto num comentário simples no topo do ficheiro.
 
 ### 3.7 Experiência e formação (fundo escuro)
@@ -149,7 +140,7 @@ Página única (one-page) com scroll suave entre secções. A ordem é esta:
 
 ## 4. Comportamento (JavaScript)
 
-Tudo em `js/main.js`, com comentários simples em português:
+Tudo em `js/main.js`:
 
 1. Menu hambúrguer a abrir e fechar no telemóvel.
 2. Scroll suave e destaque do link da secção visível.
@@ -168,7 +159,7 @@ Tudo em `js/main.js`, com comentários simples em português:
 - Estrutura de pastas exacta:
 
 ```
-portfolio-catia/
+Portfolio/
 ├── index.html
 ├── css/
 │   └── style.css
@@ -176,7 +167,7 @@ portfolio-catia/
 │   └── main.js
 └── assets/
     ├── img/
-    │   └── (foto-catia.jpg e imagens dos projectos)
+    │   └── (imagens dos projectos)
     └── cv/
         └── CV_Catia_Diogo.pdf
 ```
