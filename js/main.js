@@ -1,6 +1,7 @@
 
 const projectos = [
   {
+    id: 'servidor-apache',
     titulo: 'Servidor Web Apache com Dois Sites',
     tipo: 'Projecto pessoal',
     ano: '2025',
@@ -12,9 +13,11 @@ const projectos = [
     alt: 'Diagrama ilustrativo de um servidor Ubuntu com Apache e dois Virtual Hosts',
     link: 'https://github.com/catiadiogo958',
     textoBotao: 'Ver projecto',
-    emConstrucao: false
+    emConstrucao: false,
+    detalhesTecnicos: 'Implementação completa de Virtual Hosting baseado em nomes no Apache2 sobre Ubuntu Server. Inclui a criação de estrutura de diretórios em /var/www, configuração de ficheiros de site em /etc/apache2/sites-available/, ativação com a2ensite, desativação do site padrão, configuração de permissões seguras para os utilizadores do sistema, gestão de logs de acesso e erro (access.log e error.log), e validação de resolução de nomes locais via /etc/hosts.'
   },
   {
+    id: 'gestao-minimercado',
     titulo: 'Gestão de Mini Mercado em Shell Script',
     tipo: 'Projecto académico',
     ano: '2026',
@@ -26,7 +29,8 @@ const projectos = [
     alt: 'Ilustração de um terminal Linux a executar o script de gestão de mini mercado',
     link: 'https://github.com/catiadiogo958',
     textoBotao: 'Ver projecto',
-    emConstrucao: false
+    emConstrucao: false,
+    detalhesTecnicos: 'Desenvolvido integralmente em Bash Scripting para ambientes Linux. O sistema possui autenticação de utilizadores baseada em perfis (Administrador e Operador), menus interativos baseados em select/case, leitura e escrita em ficheiros de texto estruturados (CSV local) para inventário de produtos e histórico de vendas, verificação de stock mínimo, e tratamento robusto de erros e interrupções na linha de comandos.'
   }
 ];
 
@@ -41,6 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
   configurarAnimacoesDeEntrada(prefereMovimentoReduzido);
   configurarContadores(prefereMovimentoReduzido);
   configurarProjectosEFiltros();
+  configurarDetalhesProjecto();
   configurarFormularioContacto();
 });
 
@@ -234,19 +239,36 @@ function configurarProjectosEFiltros() {
 
   if (!contentor) return;
 
+  function reporFiltros() {
+    const tinhaFiltroActivo = Array.from(botoesFiltro).some((b) => b.classList.contains('activo'));
+    if (!tinhaFiltroActivo) return;
+
+    botoesFiltro.forEach((b) => b.classList.remove('activo'));
+    desenharProjectos('todos');
+  }
+
+  function fecharMenuFiltros() {
+    botaoMenuFiltros.setAttribute('aria-expanded', 'false');
+    opcoesFiltro.setAttribute('aria-hidden', 'true');
+    controlosFiltro.classList.remove('aberto');
+    reporFiltros();
+  }
+
   if (botaoMenuFiltros && opcoesFiltro && controlosFiltro) {
     botaoMenuFiltros.addEventListener('click', () => {
       const deveAbrir = botaoMenuFiltros.getAttribute('aria-expanded') !== 'true';
-      botaoMenuFiltros.setAttribute('aria-expanded', String(deveAbrir));
-      opcoesFiltro.setAttribute('aria-hidden', String(!deveAbrir));
-      controlosFiltro.classList.toggle('aberto', deveAbrir);
+      if (deveAbrir) {
+        botaoMenuFiltros.setAttribute('aria-expanded', 'true');
+        opcoesFiltro.setAttribute('aria-hidden', 'false');
+        controlosFiltro.classList.add('aberto');
+      } else {
+        fecharMenuFiltros();
+      }
     });
 
     document.addEventListener('keydown', (evento) => {
       if (evento.key === 'Escape' && botaoMenuFiltros.getAttribute('aria-expanded') === 'true') {
-        botaoMenuFiltros.setAttribute('aria-expanded', 'false');
-        opcoesFiltro.setAttribute('aria-hidden', 'true');
-        controlosFiltro.classList.remove('aberto');
+        fecharMenuFiltros();
         botaoMenuFiltros.focus();
       }
     });
@@ -307,9 +329,7 @@ function configurarProjectosEFiltros() {
       rodape.className = 'projecto-rodape';
 
       const link = document.createElement('a');
-      link.href = projecto.link;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
+      link.href = `project/projecto.html?id=${projecto.id}`;
       link.className = projecto.emConstrucao ? 'botao botao-contorno' : 'botao botao-preenchido';
       link.textContent = projecto.textoBotao;
       rodape.appendChild(link);
@@ -419,4 +439,48 @@ function configurarFormularioContacto() {
     window.location.href = `mailto:${emailDestino}?subject=${assunto}&body=${corpo}`;
     formulario.reset();
   });
+}
+
+/* 8. CONFIGURAR PÁGINA DE DETALHES DO PROJECTO */
+function configurarDetalhesProjecto() {
+  const tituloPagina = document.getElementById('titulo-pagina');
+  const detalheTipoAno = document.getElementById('detalhe-tipo-ano');
+  const detalheTitulo = document.getElementById('detalhe-titulo');
+  const detalheImagem = document.getElementById('detalhe-imagem');
+  const detalheDescricao = document.getElementById('detalhe-descricao');
+  const detalheEtiquetas = document.getElementById('detalhe-etiquetas');
+  const detalheLinkGithub = document.getElementById('detalhe-link-github');
+  const detalheTecnico = document.getElementById('detalhe-tecnico');
+
+  if (!detalheTitulo) return;
+
+  const parametros = new URLSearchParams(window.location.search);
+  const idProjecto = parametros.get('id');
+
+  const projecto = projectos.find((p) => p.id === idProjecto) || projectos[0];
+
+  if (tituloPagina) tituloPagina.textContent = `${projecto.titulo} — Cátia Diogo`;
+  if (detalheTipoAno) detalheTipoAno.textContent = `${projecto.tipo.toUpperCase()} · ${projecto.ano}`;
+  if (detalheTitulo) detalheTitulo.textContent = projecto.titulo;
+  if (detalheImagem) {
+    detalheImagem.src = projecto.imagem;
+    detalheImagem.alt = projecto.alt;
+  }
+  if (detalheDescricao) detalheDescricao.textContent = projecto.descricao;
+  if (detalheLinkGithub && projecto.link) {
+    detalheLinkGithub.href = projecto.link;
+  }
+  if (detalheTecnico && projecto.detalhesTecnicos) {
+    detalheTecnico.textContent = projecto.detalhesTecnicos;
+  }
+
+  if (detalheEtiquetas) {
+    detalheEtiquetas.innerHTML = '';
+    projecto.etiquetas.forEach((etiqueta) => {
+      const li = document.createElement('li');
+      li.className = 'chip';
+      li.textContent = etiqueta;
+      detalheEtiquetas.appendChild(li);
+    });
+  }
 }

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Detalhes do projecto — Cátia Diogo — Administração de Sistemas Linux, Redes e Infraestruturas.">
+  <title id="titulo-pagina">Projecto — Cátia Diogo</title>
+
+  <!-- Fontes do Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Ficheiro de estilos principal -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="pagina-detalhe">
+  <!-- Cabeçalho fixo -->
+  <header class="cabecalho com-scroll" id="cabecalho">
+    <nav class="navegacao contentor" aria-label="Navegação principal">
+      <a href="../index.html#inicio" class="logo-cd" aria-label="Cátia Diogo — Ir para o início">CD</a>
+      <div class="detalhe-barra-acoes">
+        <a href="../index.html#projectos" class="botao botao-contorno botao-voltar">
+          Voltar aos Projectos
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Secção clara: Cabeçalho do Projecto + Mockup e Resumo -->
+    <section class="seccao-clara seccao-detalhe-projecto">
+      <div class="contentor">
+        <!-- Cabeçalho do Projecto -->
+        <header class="detalhe-cabecalho-topo animar-entrada">
+          <div class="detalhe-meta-linha">
+            <span class="detalhe-meta-badge" id="detalhe-tipo">Projecto</span>
+            <span class="detalhe-ano-badge" id="detalhe-ano">2026</span>
+          </div>
+          <h1 class="detalhe-titulo-principal" id="detalhe-titulo">Carregando projecto...</h1>
+          <p class="detalhe-subtitulo" id="detalhe-subtitulo"></p>
+          <div class="separador-ornamento detalhe-separador" aria-hidden="true">
+            <span class="linha-fina"></span>
+            <span class="ornamento">◆</span>
+            <span class="linha-fina"></span>
+          </div>
+        </header>
+
+        <!-- Grelha principal: Janela Mockup e Painel de Informações -->
+        <div class="detalhe-grelha-principal">
+          <!-- Coluna Esquerda: Moldura de janela escura igual à página principal -->
+          <div class="detalhe-caixa-imagem animar-entrada">
+            <div class="janela-mockup detalhe-mockup">
+              <div class="janela-barra">
+                <div class="janela-pontos" aria-hidden="true">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+                <span class="janela-endereco" id="detalhe-janela-endereco">linux · terminal</span>
+              </div>
+              <div class="projecto-imagem-caixa">
+                <img id="detalhe-imagem" src="" alt="" class="detalhe-img-principal" loading="lazy">
+              </div>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Resumo, Tecnologias e Acções -->
+          <div class="detalhe-caixa-info animar-entrada atraso-1">
+            <div class="detalhe-cartao-info">
+              <div class="detalhe-bloco-seccao">
+                <h2>Visão Geral</h2>
+                <p id="detalhe-descricao" class="detalhe-texto-corpo"></p>
+              </div>
+
+              <div class="detalhe-bloco-seccao">
+                <h4>Tecnologias &amp; Ferramentas</h4>
+                <ul class="lista-chips" id="detalhe-etiquetas"></ul>
+              </div>
+
+              <div class="detalhe-bloco-acoes">
+                <a id="detalhe-link-github" href="#" target="_blank" rel="noopener noreferrer" class="botao botao-preenchido">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                  </svg>
+                  Ver Repositório no GitHub
+                </a>
+                <a href="../index.html#contacto" class="botao botao-contorno">
+                  Falar sobre este projecto
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Secção escura: Arquitetura, Destaques e Navegação entre Projectos -->
+    <section class="seccao-escura seccao-detalhe-tecnica">
+      <div class="contentor">
+        <div class="detalhe-grelha-tecnica">
+          <!-- Cartão 1: Arquitetura e Especificações Técnicas -->
+          <article class="detalhe-cartao-tecnico">
+            <div class="detalhe-icone-titulo">
+              <span class="detalhe-icone-caixa" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2"/>
+                  <path d="M8 21h8M12 17v4"/>
+                </svg>
+              </span>
+              <h2>Arquitetura &amp; Especificações</h2>
+            </div>
+            <p id="detalhe-tecnico" class="detalhe-texto-tecnico">
+              Carregando detalhes técnicos...
+            </p>
+          </article>
+
+          <!-- Cartão 2: Pontos-Chave da Implementação -->
+          <article class="detalhe-cartao-tecnico">
+            <div class="detalhe-icone-titulo">
+              <span class="detalhe-icone-caixa" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 11 12 14 22 4"/>
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                </svg>
+              </span>
+              <h2>Destaques da Implementação</h2>
+            </div>
+            <ul id="detalhe-destaques" class="detalhe-lista-destaques"></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="rodape">
+    <div class="faixa-rodape">
+      <p>LINUX · REDES · INFRAESTRUTURA</p>
+    </div>
+    <div class="contentor rodape-conteudo">
+      <p class="rodape-direitos">© 2026 Cátia Diogo. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Script para carregar os detalhes do projecto seleccionado -->
+  <script src="../js/project.js"></script>
+</body>
+</html>

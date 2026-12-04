@@ -241,6 +241,22 @@ textarea:focus-visible {
   transform: translateY(-2px);
 }
 
+/* Botão preenchido (acção principal) */
+.botao-preenchido {
+  background-color: var(--vinho);
+  color: var(--texto-claro);
+  border-color: var(--vinho);
+  box-shadow: 0 8px 20px rgba(62, 17, 25, 0.18);
+}
+
+.botao-preenchido:hover {
+  background-color: var(--bordo);
+  border-color: var(--cobre);
+  color: var(--texto-claro);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(62, 17, 25, 0.25);
+}
+
 /* Círculos finos para os ícones de GitHub e LinkedIn */
 .redes-sociais,
 .rodape-sociais {
@@ -1705,3 +1721,306 @@ a.contacto-valor:hover {
     text-align: left;
   }
 }
+
+/* ==========================================================================
+   17. ESTILOS REFINADOS DA PÁGINA DE DETALHES DO PROJECTO
+   ========================================================================== */
+.pagina-detalhe {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.pagina-detalhe main {
+  flex: 1;
+}
+
+.detalhe-barra-acoes {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.botao-voltar {
+  padding: 9px 18px;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+}
+
+.seccao-detalhe-projecto {
+  padding-top: calc(var(--altura-menu) + 42px);
+  padding-bottom: 72px;
+}
+
+.detalhe-cabecalho-topo {
+  text-align: center;
+  max-width: 820px;
+  margin: 0 auto 48px;
+}
+
+.detalhe-meta-linha {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.detalhe-meta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background-color: rgba(196, 138, 108, 0.16);
+  border: 1px solid var(--cobre-suave);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--vinho);
+}
+
+.detalhe-ano-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background-color: var(--vinho);
+  color: var(--texto-claro);
+  font-family: monospace;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+}
+
+.detalhe-titulo-principal {
+  font-family: var(--fonte-titulo);
+  font-weight: 500;
+  font-size: clamp(2rem, 4.4vw, 3.3rem);
+  letter-spacing: 0.03em;
+  color: var(--texto-escuro);
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.detalhe-subtitulo {
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: rgba(74, 26, 34, 0.85);
+  max-width: 680px;
+  margin: 0 auto 24px;
+}
+
+.detalhe-separador {
+  max-width: 260px;
+  margin: 0 auto;
+}
+
+.detalhe-grelha-principal {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.detalhe-caixa-imagem {
+  display: flex;
+  flex-direction: column;
+}
+
+.detalhe-mockup {
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--sombra-escura);
+}
+
+.detalhe-mockup .projecto-imagem-caixa {
+  aspect-ratio: 5 / 3;
+  background-color: var(--bordo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.detalhe-img-principal {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.detalhe-cartao-info {
+  height: 100%;
+  padding: 30px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  background-color: #fdf6f1;
+  border: 1px solid var(--cobre-suave);
+  border-top: 3px solid var(--cobre);
+  box-shadow: var(--sombra-suave);
+  border-radius: var(--raio-cartao);
+}
+
+.detalhe-bloco-seccao h2,
+.detalhe-bloco-seccao h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--texto-escuro);
+  margin-bottom: 10px;
+}
+
+.detalhe-bloco-seccao h4 {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cobre);
+  margin-bottom: 12px;
+}
+
+.detalhe-texto-corpo {
+  font-size: 0.98rem;
+  line-height: 1.8;
+  color: var(--texto-escuro);
+}
+
+.detalhe-bloco-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(196, 138, 108, 0.25);
+}
+
+/* Secção escura de arquitetura & especificações técnicas */
+.seccao-detalhe-tecnica {
+  padding: 68px 0;
+}
+
+.detalhe-grelha-tecnica {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+.detalhe-cartao-tecnico {
+  padding: 32px 28px;
+  background-color: rgba(43, 11, 17, 0.72);
+  border: 1px solid var(--cobre-suave);
+  box-shadow: var(--sombra-escura);
+  border-radius: var(--raio-cartao);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.detalhe-icone-titulo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.detalhe-icone-caixa {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--cobre-suave);
+  background-color: rgba(196, 138, 108, 0.12);
+  color: var(--cobre);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.detalhe-icone-titulo h2,
+.detalhe-icone-titulo h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.6rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--texto-claro);
+}
+
+.detalhe-texto-tecnico {
+  font-size: 0.96rem;
+  line-height: 1.8;
+  color: var(--blush);
+}
+
+.detalhe-lista-destaques {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detalhe-lista-destaques li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--texto-claro);
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(196, 138, 108, 0.14);
+}
+
+.detalhe-lista-destaques li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.detalhe-navegacao-rodape {
+  margin-top: 44px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(196, 138, 108, 0.25);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.detalhe-proximo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--cobre-suave);
+  background-color: rgba(92, 26, 38, 0.65);
+  color: var(--texto-claro);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  transition: background-color var(--transicao), border-color var(--transicao), transform var(--transicao);
+}
+
+.detalhe-proximo-link:hover {
+  background-color: var(--cobre);
+  border-color: var(--cobre);
+  color: var(--bordo);
+  transform: translateY(-2px);
+}
+
+@media (min-width: 768px) {
+  .detalhe-cartao-info,
+  .detalhe-cartao-tecnico {
+    padding: 36px;
+  }
+
+  .detalhe-grelha-tecnica {
+    grid-template-columns: 1.15fr 1fr;
+  }
+}
+
+@media (min-width: 992px) {
+  .detalhe-grelha-principal {
+    grid-template-columns: 1.12fr 1fr;
+    gap: 40px;
+  }
+}
+
