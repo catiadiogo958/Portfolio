@@ -51,7 +51,6 @@ document.addEventListener('DOMContentLoaded', () => {
 function initNavbar() {
   const body = document.body;
   const cabecalho = document.getElementById('cabecalho');
-  const botaoTopo = document.getElementById('botao-topo');
   const floatingMenuBtn = document.getElementById('floatingMenuBtn');
   const menuPanel = document.getElementById('menuPanel');
   const navbarLinks = document.querySelectorAll('.link-menu');
@@ -118,10 +117,6 @@ function initNavbar() {
       cabecalho.classList.toggle('com-scroll', y > 30);
     }
 
-    if (botaoTopo) {
-      botaoTopo.classList.toggle('visivel', y > 420);
-    }
-
     if (y <= 2) {
       // Chegou ao topo da página: a navbar e a logo voltam a aparecer
       if (escondida) mostrarNav();
@@ -169,12 +164,6 @@ function initNavbar() {
       }
     });
   });
-
-  if (botaoTopo) {
-    botaoTopo.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  }
 }
 
 /* 4. ANIMAÇÃO SUAVE QUANDO OS ELEMENTOS ENTRAM NO ECRÃ */

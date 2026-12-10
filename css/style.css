@@ -1718,41 +1718,6 @@ a.contacto-valor:hover {
   color: var(--cobre);
 }
 
-/* Botão flutuante para voltar ao topo */
-.botao-topo {
-  position: fixed;
-  right: 22px;
-  bottom: 22px;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid var(--cobre);
-  background-color: var(--bordo);
-  color: var(--cobre);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  z-index: 900;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(12px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
-  transition: opacity var(--transicao), visibility var(--transicao),
-    transform var(--transicao), background-color var(--transicao), color var(--transicao);
-}
-
-.botao-topo.visivel {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-}
-
-.botao-topo:hover {
-  background-color: var(--cobre);
-  color: var(--bordo);
-}
-
 /* ==========================================================================
    14. ANIMAÇÕES SUAVES DE ENTRADA
    ========================================================================== */
@@ -1796,8 +1761,7 @@ a.contacto-valor:hover {
   .animar-scroll,
   .cartao,
   .botao,
-  .circulo-social,
-  .botao-topo {
+  .circulo-social {
     animation: none !important;
     transition: none !important;
     opacity: 1 !important;
@@ -2164,6 +2128,53 @@ a.contacto-valor:hover {
   .detalhe-grelha-principal {
     grid-template-columns: 1.12fr 1fr;
     gap: 40px;
+  }
+}
+
+/* Botão de acesso à página sobre.html na secção Sobre Mim */
+.sobre-acao {
+  margin-top: 32px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Galeria de fotos da página sobre.html */
+.galeria-atividade {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.galeria-atividade-item {
+  overflow: hidden;
+  border-radius: var(--raio-cartao);
+  border: 1px solid var(--cobre-suave);
+  background-color: var(--bordo);
+  box-shadow: var(--sombra-suave);
+  transition: transform var(--transicao), box-shadow var(--transicao);
+}
+
+.galeria-atividade-item:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-hover);
+}
+
+.galeria-atividade-item img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .galeria-atividade {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  .galeria-atividade-item img {
+    height: 440px;
   }
 }
 
