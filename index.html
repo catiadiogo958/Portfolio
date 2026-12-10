@@ -26,22 +26,8 @@
       <!-- Logótipo com as iniciais CD -->
       <a href="#inicio" class="logo-cd" aria-label="Cátia Diogo — Ir para o início">CD</a>
 
-      <!-- Botão hambúrguer visível apenas em ecrãs pequenos (telemóvel e tablet) -->
-      <button
-        type="button"
-        class="botao-menu-mobile"
-        id="botao-menu"
-        aria-label="Abrir menu de navegação"
-        aria-expanded="false"
-        aria-controls="menu-principal"
-      >
-        <span class="linha-menu"></span>
-        <span class="linha-menu"></span>
-        <span class="linha-menu"></span>
-      </button>
-
       <!-- Lista de links do menu -->
-      <div class="menu-envoltorio" id="menu-principal">
+      <div class="menu-envoltorio" id="navbarNav">
         <ul class="lista-menu">
           <li><a href="#inicio" class="link-menu activo">Início</a></li>
           <li><a href="#sobre" class="link-menu">Sobre</a></li>
@@ -59,6 +45,33 @@
       </div>
     </nav>
   </header>
+
+  <!-- Botão Menu flutuante (aparece quando a navbar desaparece no scroll) -->
+  <button
+    id="floatingMenuBtn"
+    class="floating-menu-btn"
+    type="button"
+    aria-label="Alternar menu"
+    aria-expanded="false"
+  >
+    <span class="floating-menu-icon" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+    <span class="floating-menu-label">Menu</span>
+  </button>
+
+  <!-- Painel do Menu (abre por baixo do botão) -->
+  <div id="menuPanel" class="menu-panel">
+    <div class="menu-panel-content">
+      <ul class="menu-panel-nav">
+        <li><a href="#sobre" class="menu-link">Sobre</a></li>
+        <li><a href="#competencias" class="menu-link">Competências</a></li>
+        <li><a href="#projectos" class="menu-link">Projectos</a></li>
+        <li><a href="#experiencia" class="menu-link">Experiência</a></li>
+        <li><a href="#contacto" class="menu-link">Contacto</a></li>
+      </ul>
+    </div>
+  </div>
 
   <main>
     <!-- =========================================================

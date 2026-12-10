@@ -39,9 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* Verifica se o utilizador pediu para reduzir animações no sistema operativo */
   const prefereMovimentoReduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  configurarMenuMobile();
-  configurarCabecalhoEBotaoTopo();
-  configurarDestaqueMenuPorSecao();
+  initNavbar();
   configurarAnimacoesDeEntrada(prefereMovimentoReduzido);
   configurarContadores(prefereMovimentoReduzido);
   configurarProjectosEFiltros();
@@ -49,97 +47,134 @@ document.addEventListener('DOMContentLoaded', () => {
   configurarFormularioContacto();
 });
 
-/* 1. MENU HAMBÚRGUER NO TELEMÓVEL */
-function configurarMenuMobile() {
-  const botaoMenu = document.getElementById('botao-menu');
-  const menuPrincipal = document.getElementById('menu-principal');
-  const linksDoMenu = menuPrincipal ? menuPrincipal.querySelectorAll('a') : [];
-
-  if (!botaoMenu || !menuPrincipal) return;
-
-  function alternarMenu(abrir) {
-    const deveAbrir = typeof abrir === 'boolean' ? abrir : !menuPrincipal.classList.contains('aberto');
-    menuPrincipal.classList.toggle('aberto', deveAbrir);
-    botaoMenu.classList.toggle('aberto', deveAbrir);
-    botaoMenu.setAttribute('aria-expanded', String(deveAbrir));
-    botaoMenu.setAttribute('aria-label', deveAbrir ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
-    /* Impede a página de rolar atrás do menu aberto no telemóvel */
-    document.body.style.overflow = deveAbrir ? 'hidden' : '';
-  }
-
-  botaoMenu.addEventListener('click', () => alternarMenu());
-
-  /* Quando a pessoa clica num link do menu no telemóvel, fechamos o painel */
-  linksDoMenu.forEach((link) => {
-    link.addEventListener('click', () => {
-      if (menuPrincipal.classList.contains('aberto')) {
-        alternarMenu(false);
-      }
-    });
-  });
-
-  /* Permite fechar o menu ao carregar na tecla Escape (bom para acessibilidade) */
-  document.addEventListener('keydown', (evento) => {
-    if (evento.key === 'Escape' && menuPrincipal.classList.contains('aberto')) {
-      alternarMenu(false);
-      botaoMenu.focus();
-    }
-  });
-}
-
-/* 2. MENU COM FUNDO AO ROLAR E BOTÃO "VOLTAR AO TOPO" */
-function configurarCabecalhoEBotaoTopo() {
+/* 1. NAVBAR INTELIGENTE, BOTÃO MENU FLUTUANTE E PAINEL */
+function initNavbar() {
+  const body = document.body;
   const cabecalho = document.getElementById('cabecalho');
   const botaoTopo = document.getElementById('botao-topo');
+  const floatingMenuBtn = document.getElementById('floatingMenuBtn');
+  const menuPanel = document.getElementById('menuPanel');
+  const navbarLinks = document.querySelectorAll('.link-menu');
+  const panelLinks = document.querySelectorAll('.menu-link');
+  const allNavLinks = document.querySelectorAll('.link-menu, .menu-link');
+  const sections = document.querySelectorAll('main section[id]');
 
-  function atualizarAoRolar() {
-    const posicaoScroll = window.scrollY;
+  const LIMITE_SCROLL = 60; // a partir daqui (px) a navbar e a logo desaparecem
+
+  function menuAberto() {
+    return menuPanel ? menuPanel.classList.contains('aberto') : false;
+  }
+
+  function abrirMenu() {
+    if (!menuPanel || !floatingMenuBtn) return;
+    menuPanel.classList.add('aberto');
+    floatingMenuBtn.classList.add('ativa');
+    floatingMenuBtn.setAttribute('aria-expanded', 'true');
+  }
+
+  function fecharMenu() {
+    if (!menuPanel || !floatingMenuBtn) return;
+    menuPanel.classList.remove('aberto');
+    floatingMenuBtn.classList.remove('ativa');
+    floatingMenuBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  function alternarMenu() {
+    if (menuAberto()) fecharMenu();
+    else abrirMenu();
+  }
+
+  if (floatingMenuBtn) {
+    floatingMenuBtn.addEventListener('click', alternarMenu);
+  }
+
+  // Fecha com a tecla Esc
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menuAberto()) fecharMenu();
+  });
+
+  // Fecha ao clicar fora do painel
+  document.addEventListener('click', (e) => {
+    if (!menuAberto() || !menuPanel || !floatingMenuBtn) return;
+    if (menuPanel.contains(e.target) || floatingMenuBtn.contains(e.target)) return;
+    fecharMenu();
+  });
+
+  // Navbar + logo: desaparecem ao descer e voltam ao chegar ao topo
+  function esconderNav() {
+    body.classList.add('nav-escondida');
+  }
+
+  function mostrarNav() {
+    body.classList.remove('nav-escondida');
+    fecharMenu();
+  }
+
+  function aoFazerScroll() {
+    const y = window.scrollY;
+    const escondida = body.classList.contains('nav-escondida');
 
     if (cabecalho) {
-      cabecalho.classList.toggle('com-scroll', posicaoScroll > 30);
+      cabecalho.classList.toggle('com-scroll', y > 30);
     }
 
     if (botaoTopo) {
-      botaoTopo.classList.toggle('visivel', posicaoScroll > 420);
+      botaoTopo.classList.toggle('visivel', y > 420);
     }
+
+    if (y <= 2) {
+      // Chegou ao topo da página: a navbar e a logo voltam a aparecer
+      if (escondida) mostrarNav();
+    } else if (y > LIMITE_SCROLL && !escondida) {
+      // Desceu a página: a navbar e a logo desaparecem, fica só o botão Menu
+      esconderNav();
+    }
+
+    // Marca a secção atual no painel e na navbar
+    let secaoAtual = '';
+    sections.forEach((sec) => {
+      if (y >= sec.offsetTop - 100) secaoAtual = sec.getAttribute('id');
+    });
+
+    navbarLinks.forEach((link) => {
+      const href = link.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        link.classList.toggle('activo', href.replace('#', '') === secaoAtual);
+      }
+    });
+
+    panelLinks.forEach((link) => {
+      const href = link.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        link.classList.toggle('active', href.replace('#', '') === secaoAtual);
+      }
+    });
   }
 
-  window.addEventListener('scroll', atualizarAoRolar, { passive: true });
-  atualizarAoRolar();
+  window.addEventListener('scroll', aoFazerScroll, { passive: true });
+  aoFazerScroll(); // verifica logo ao carregar (caso a página abra já com scroll)
+
+  // Clique nos links: fecha o menu e faz scroll suave até à secção
+  allNavLinks.forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const targetId = link.getAttribute('href');
+      if (menuAberto()) fecharMenu();
+
+      if (targetId && targetId.startsWith('#')) {
+        e.preventDefault();
+        const target = document.querySelector(targetId);
+        if (target) {
+          window.scrollTo({ top: target.offsetTop - 70, behavior: 'smooth' });
+        }
+      }
+    });
+  });
 
   if (botaoTopo) {
     botaoTopo.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
-}
-
-/* 3. DESTACAR NO MENU A SECÇÃO QUE ESTÁ VISÍVEL NO ECRÃ */
-function configurarDestaqueMenuPorSecao() {
-  const seccoes = document.querySelectorAll('main section[id]');
-  const linksMenu = document.querySelectorAll('.link-menu');
-
-  if (!seccoes.length || !linksMenu.length || !('IntersectionObserver' in window)) return;
-
-  const observador = new IntersectionObserver(
-    (entradas) => {
-      entradas.forEach((entrada) => {
-        if (entrada.isIntersecting) {
-          const idActual = entrada.target.getAttribute('id');
-          linksMenu.forEach((link) => {
-            const corresponde = link.getAttribute('href') === `#${idActual}`;
-            link.classList.toggle('activo', corresponde);
-          });
-        }
-      });
-    },
-    {
-      rootMargin: '-35% 0px -50% 0px',
-      threshold: 0
-    }
-  );
-
-  seccoes.forEach((seccao) => observador.observe(seccao));
 }
 
 /* 4. ANIMAÇÃO SUAVE QUANDO OS ELEMENTOS ENTRAM NO ECRÃ */
