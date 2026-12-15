@@ -570,6 +570,19 @@ body.nav-escondida .floating-menu-btn:hover {
 .menu-panel.aberto .menu-panel-nav li:nth-child(3) { transition-delay: 0.18s; }
 .menu-panel.aberto .menu-panel-nav li:nth-child(4) { transition-delay: 0.22s; }
 .menu-panel.aberto .menu-panel-nav li:nth-child(5) { transition-delay: 0.26s; }
+.menu-panel.aberto .menu-panel-nav li:nth-child(6) { transition-delay: 0.30s; }
+.menu-panel.aberto .menu-panel-nav li:nth-child(7) { transition-delay: 0.34s; }
+.menu-panel.aberto .menu-panel-nav li:nth-child(8) { transition-delay: 0.38s; }
+
+.menu-panel-divisor {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.menu-link-cv {
+  color: var(--cobre) !important;
+}
 
 .menu-link {
   display: flex;
