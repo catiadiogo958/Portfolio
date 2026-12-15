@@ -2,7 +2,7 @@
 
 > *"Infraestrutura bem feita é aquela que ninguém nota, porque simplesmente funciona."*
 
-Olá! Sou a **Cátia Diogo**, estudante de Engenharia Informática na Universidade Católica de Angola (UCAN) e Técnica Média de Informática, baseada em Luanda. Este repositório guarda o código do meu portfólio pessoal — um espaço pensado para apresentar o meu percurso, os meus projectos práticos e a minha paixão por **Administração de Sistemas Linux, Redes e Infraestruturas**.
+Olá! Sou a **Cátia Diogo**, estudante do 1ª ano de  Engenharia Informática na Universidade Católica de Angola (UCAN) e Técnica Média de Informática, baseada em Luanda. Este repositório guarda o código do meu portfólio pessoal — um espaço pensado para apresentar o meu percurso, os meus projectos práticos e a minha paixão por **Administração de Sistemas Linux, Redes e Infraestruturas**.
 
 ---
 
